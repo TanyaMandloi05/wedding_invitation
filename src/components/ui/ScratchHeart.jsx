@@ -51,10 +51,10 @@ const REVEAL_BURST = Array.from({ length: 28 }, (_, i) => {
       i % 4 === 0
         ? '#ffffff'
         : i % 4 === 1
-          ? '#bdd2e7'
+          ? '#fcdce1'
           : i % 4 === 2
-            ? '#6482a2'
-            : '#f3e7ce',
+            ? '#e7b0b8'
+            : '#f5ccd2',
     delay: `${(i % 6) * 0.035}s`,
   };
 });
@@ -150,20 +150,20 @@ function paintSilverBlueGlitter(canvas) {
     CANVAS_H * 0.5,
     CANVAS_W * 0.54
   );
-  baseGrad.addColorStop(0, '#eef4fa');
-  baseGrad.addColorStop(0.24, '#bfd0e2');
-  baseGrad.addColorStop(0.54, '#8aa5c1');
-  baseGrad.addColorStop(0.82, '#5c7897');
-  baseGrad.addColorStop(1, '#3e5672');
+  baseGrad.addColorStop(0, '#ffffff');
+  baseGrad.addColorStop(0.24, '#fde3e7');
+  baseGrad.addColorStop(0.56, '#ebb4bd');
+  baseGrad.addColorStop(0.82, '#d5939e');
+  baseGrad.addColorStop(1, '#ba7682');
   ctx.fillStyle = baseGrad;
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
   const foilSheen = ctx.createLinearGradient(0, 0, CANVAS_W, CANVAS_H);
-  foilSheen.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
-  foilSheen.addColorStop(0.32, 'rgba(220, 234, 248, 0.14)');
-  foilSheen.addColorStop(0.5, 'rgba(255, 255, 255, 0.36)');
-  foilSheen.addColorStop(0.75, 'rgba(72, 96, 124, 0.16)');
-  foilSheen.addColorStop(1, 'rgba(42, 62, 84, 0.3)');
+  foilSheen.addColorStop(0, 'rgba(255, 255, 255, 0.44)');
+  foilSheen.addColorStop(0.32, 'rgba(252, 224, 230, 0.22)');
+  foilSheen.addColorStop(0.5, 'rgba(255, 252, 253, 0.48)');
+  foilSheen.addColorStop(0.75, 'rgba(208, 148, 158, 0.18)');
+  foilSheen.addColorStop(1, 'rgba(182, 118, 130, 0.30)');
   ctx.fillStyle = foilSheen;
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
@@ -175,12 +175,12 @@ function paintSilverBlueGlitter(canvas) {
 
   const glitterColors = [
     '#ffffff',
-    '#eef5fc',
-    '#d2e1f0',
-    '#a6bed6',
-    '#7b97b4',
-    '#526d8b',
-    '#39516b',
+    '#fce4e8',
+    '#f6cfd6',
+    '#eab7c0',
+    '#f9edf0',
+    '#d99aa5',
+    '#cf8b97',
   ];
 
   for (let i = 0; i < 1850; i++) {
@@ -202,7 +202,7 @@ function paintSilverBlueGlitter(canvas) {
     ctx.translate(x, y);
     ctx.rotate(rand() * Math.PI);
     ctx.globalAlpha = 0.4 + rand() * 0.58;
-    ctx.fillStyle = rand() > 0.22 ? '#f8fbff' : '#c7daee';
+    ctx.fillStyle = rand() > 0.22 ? '#ffffff' : '#f7cfd5';
     ctx.fillRect(-s / 2, -s / 2, s, s * 0.72);
     ctx.restore();
   }
@@ -220,9 +220,9 @@ function paintSilverBlueGlitter(canvas) {
 
   ctx.lineWidth = 9;
   const rimGrad = ctx.createLinearGradient(0, 0, CANVAS_W, CANVAS_H);
-  rimGrad.addColorStop(0, 'rgba(255, 255, 255, 0.46)');
-  rimGrad.addColorStop(0.55, 'rgba(130, 158, 188, 0.1)');
-  rimGrad.addColorStop(1, 'rgba(40, 58, 80, 0.34)');
+  rimGrad.addColorStop(0, 'rgba(255, 255, 255, 0.56)');
+  rimGrad.addColorStop(0.55, 'rgba(240, 198, 206, 0.18)');
+  rimGrad.addColorStop(1, 'rgba(182, 118, 130, 0.30)');
   ctx.strokeStyle = rimGrad;
   traceHeartPath(ctx);
   ctx.stroke();
@@ -357,11 +357,11 @@ export function ScratchHeart({ dayMonth, year, onRevealedChange }) {
   const spawnSparkleBurst = useCallback(
     (x, y, count = 6, speedScale = 1, pushX = 0, pushY = 0) => {
       const palette = [
-        { color: '#ffffff', glow: '#ffffff' },
-        { color: '#e6f0fa', glow: '#b8d0e8' },
-        { color: '#b4cce4', glow: '#8aa9c8' },
-        { color: '#f6ebd2', glow: '#f3dfb6' },
-        { color: '#83a0bf', glow: '#a9c3de' },
+        { color: '#ffffff', glow: '#f8cfd6' },
+        { color: '#fde4e8', glow: '#f2bac3' },
+        { color: '#f6cdd4', glow: '#e8a8b2' },
+        { color: '#fff5f7', glow: '#eab4be' },
+        { color: '#ecc0c8', glow: '#df9fa9' },
       ];
 
       const list = particlesRef.current;
@@ -515,22 +515,22 @@ export function ScratchHeart({ dayMonth, year, onRevealedChange }) {
       className="relative mx-auto w-[238px] select-none sm:w-[264px]"
       style={{ aspectRatio: `${CANVAS_W} / ${CANVAS_H}` }}
     >
-      {/* Soft luminous ambient silver-blue glow radiating behind the heart */}
+      {/* Soft luminous ambient blush-pink glow radiating behind the heart */}
       <div
         className="glow-breathe pointer-events-none absolute -inset-8 rounded-full"
         style={{
           background:
-            'radial-gradient(closest-side, rgba(164, 190, 218, 0.52) 0%, rgba(220, 232, 245, 0.25) 56%, transparent 100%)',
+            'radial-gradient(closest-side, rgba(247, 198, 204, 0.48) 0%, rgba(252, 224, 228, 0.24) 56%, transparent 100%)',
         }}
         aria-hidden="true"
       />
 
-      {/* Subtle twinkling star glints floating around the heart */}
+      {/* Subtle twinkling diamond star glints floating around the heart */}
       {SPARKLE_RING.map((sp, i) => (
         <svg
           key={i}
           viewBox="0 0 24 24"
-          className="sparkle-twinkle pointer-events-none absolute text-white drop-shadow-[0_0_6px_rgba(160,188,218,0.85)]"
+          className="sparkle-twinkle pointer-events-none absolute text-white drop-shadow-[0_0_6px_rgba(232,168,180,0.85)]"
           style={{
             left: sp.left,
             top: sp.top,
@@ -581,10 +581,10 @@ export function ScratchHeart({ dayMonth, year, onRevealedChange }) {
         className="relative h-full w-full"
         style={{
           filter:
-            'drop-shadow(0 16px 28px rgba(56, 78, 102, 0.24)) drop-shadow(0 3px 10px rgba(56, 78, 102, 0.14))',
+            'drop-shadow(0 16px 28px rgba(142, 102, 96, 0.22)) drop-shadow(0 3px 10px rgba(132, 82, 68, 0.14))',
         }}
       >
-        {/* Clean soft pearl-ivory revealed interior */}
+        {/* Clean soft pearl-blush revealed interior */}
         <svg
           viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
           className="pointer-events-none absolute inset-0 h-full w-full"
@@ -593,15 +593,15 @@ export function ScratchHeart({ dayMonth, year, onRevealedChange }) {
           <defs>
             <radialGradient id={`pearl-heart-${safeId}`} cx="50%" cy="42%" r="68%">
               <stop offset="0%" stopColor="#ffffff" />
-              <stop offset="56%" stopColor="#f5f1ea" />
-              <stop offset="88%" stopColor="#dde7f2" />
-              <stop offset="100%" stopColor="#c4d4e5" />
+              <stop offset="56%" stopColor="#fff7f5" />
+              <stop offset="88%" stopColor="#f2d8d5" />
+              <stop offset="100%" stopColor="#f3d2d7" />
             </radialGradient>
           </defs>
           <path
             d={HEART_SVG_PATH}
             fill={`url(#pearl-heart-${safeId})`}
-            stroke="rgba(255, 255, 255, 0.92)"
+            stroke="rgba(255, 248, 236, 0.94)"
             strokeWidth="1.6"
           />
         </svg>
@@ -613,13 +613,13 @@ export function ScratchHeart({ dayMonth, year, onRevealedChange }) {
           }`}
         >
           <span
-            className="text-[clamp(1.38rem,5.4vw,1.62rem)] font-medium uppercase leading-tight tracking-[0.14em] text-[#223447]"
+            className="text-[clamp(1.38rem,5.4vw,1.62rem)] font-medium uppercase leading-tight tracking-[0.14em] text-[#a86c6e]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             {dayMonth}
           </span>
           <span
-            className="mt-0.5 text-[clamp(1.5rem,6vw,1.82rem)] font-medium leading-none tracking-[0.18em] text-[#435f7d]"
+            className="mt-0.5 text-[clamp(1.5rem,6vw,1.82rem)] font-medium leading-none tracking-[0.18em] text-[#a86c6e]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             {year}

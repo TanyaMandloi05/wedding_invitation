@@ -3,7 +3,6 @@ import { weddingData } from '../data/wedding.js';
 import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import { addBlessing } from '../utils/blessingsStore.js';
 import { CatchHeartsGame } from '../components/games/CatchHeartsGame.jsx';
-import { EnvelopeBowSeal } from '../components/ui/BlessingOrnaments.jsx';
 
 const RELATIONS = [
   { id: "Bride's Family", label: "Bride's Family", icon: 'family' },
@@ -13,7 +12,7 @@ const RELATIONS = [
 ];
 
 function RelationIcon({ type, active }) {
-  const color = active ? 'text-[#e8eff7]' : 'text-[#365476]';
+  const color = active ? 'text-[#70564e]' : 'text-[#c7a982]';
   if (type === 'family') {
     return (
       <svg viewBox="0 0 24 24" className={`h-3.5 w-3.5 shrink-0 ${color}`} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -46,34 +45,32 @@ function RelationIcon({ type, active }) {
  */
 function EnvelopeShell({ children, cardRef, className = '' }) {
   return (
-    <div ref={cardRef} className={`relative mx-auto w-full max-w-[36rem] pt-4 ${className}`}>
-      {/* Soft satin bow & champagne-gold heart wax seal */}
-      <div data-seal-anchor="true">
-        <EnvelopeBowSeal />
-      </div>
-
-      {/* Outer envelope pocket silhouette — compact & balanced on phone */}
-      <div className="relative overflow-hidden rounded-[1.7rem] border border-white/90 bg-gradient-to-b from-[#ffffff] via-[#f5f8fc] to-[#e4edf6] px-4 pb-6 pt-9 shadow-[0_22px_54px_rgba(24,44,68,0.16),inset_0_1px_0_rgba(255,255,255,0.96)] sm:rounded-[2rem] sm:px-10 sm:pb-11 sm:pt-15">
-        {/* Subtle dusty-blue bottom envelope V-pocket lining */}
+    <div ref={cardRef} className={`relative mx-auto w-full max-w-[36rem] ${className}`}>
+      {/* Clean minimalist blush-pearl keepsake card (anchor for flying hearts) */}
+      <div
+        data-seal-anchor="true"
+        className="relative overflow-hidden rounded-[1.7rem] border border-[#f2d6d8]/85 bg-gradient-to-b from-[#ffffff] via-[#fffafa] to-[#faeae9] px-4 pb-6 pt-7 shadow-[0_22px_54px_rgba(142,102,96,0.14),inset_0_1px_0_rgba(255,255,255,0.96)] sm:rounded-[2rem] sm:px-10 sm:pb-11 sm:pt-10"
+      >
+        {/* Subtle blush-rose bottom envelope V-pocket lining */}
         <svg
           viewBox="0 0 600 110"
           preserveAspectRatio="none"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5rem] w-full sm:h-[4.8rem]"
           aria-hidden="true"
         >
-          <path d="M0 0L300 84L600 0V110H0V0Z" fill="url(#envPocketBlue)" opacity="0.52" />
-          <path d="M0 0L300 84L600 0" stroke="rgba(255,255,255,0.95)" strokeWidth="2.5" fill="none" />
+          <path d="M0 0L300 84L600 0V110H0V0Z" fill="url(#envPocketBlue)" opacity="0.58" />
+          <path d="M0 0L300 84L600 0" stroke="rgba(255,248,236,0.95)" strokeWidth="2.5" fill="none" />
           <defs>
             <linearGradient id="envPocketBlue" x1="300" y1="0" x2="300" y2="110" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#dfe8f2" />
-              <stop offset="100%" stopColor="#b8cbe0" />
+              <stop offset="0%" stopColor="#f5dbda" />
+              <stop offset="100%" stopColor="#f2cbd1" />
             </linearGradient>
           </defs>
         </svg>
 
         {/* Subtle inner border only on larger screens so phone stays airy */}
         <div
-          className="pointer-events-none absolute inset-x-5 top-5 bottom-5 hidden rounded-[1.5rem] border border-[#c5d4e4]/35 sm:block"
+          className="pointer-events-none absolute inset-x-5 top-5 bottom-5 hidden rounded-[1.5rem] border border-[#d9c9b6]/40 sm:block"
           aria-hidden="true"
         />
 
@@ -151,7 +148,7 @@ export function BlessingsSection() {
       const spreadX = (Math.random() - 0.5) * Math.min(200, window.innerWidth * 0.45);
       const startX = originX + spreadX;
       const startY = originY + (Math.random() - 0.5) * 28;
-      const colors = ['#1e3d62', '#3a5f88', '#688fb8', '#d7e7f6', '#ffffff'];
+      const colors = ['#c98892', '#e0b0b0', '#e6b8bc', '#e5bd74', '#fff5dc'];
       return {
         id: `${Date.now()}-${i}`,
         left: startX,
@@ -239,7 +236,7 @@ export function BlessingsSection() {
             <svg
               key={h.id}
               viewBox="0 0 24 24"
-              className="heart-fly fixed drop-shadow-[0_4px_12px_rgba(32,52,74,0.38)]"
+              className="heart-fly fixed drop-shadow-[0_4px_12px_rgba(142,102,96,0.38)]"
               style={{
                 left: `${h.left}px`,
                 top: `${h.top}px`,
@@ -265,7 +262,7 @@ export function BlessingsSection() {
         className="pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[42rem] sm:w-[48rem]"
         style={{
           background:
-            'radial-gradient(closest-side, rgba(255, 254, 251, 0.62) 0%, rgba(226, 236, 246, 0.18) 62%, transparent 100%)',
+            'radial-gradient(closest-side, rgba(245, 240, 230, 0.68) 0%, rgba(248, 224, 220, 0.24) 62%, transparent 100%)',
         }}
         aria-hidden="true"
       />
@@ -278,33 +275,33 @@ export function BlessingsSection() {
         }`}
       >
         <div className="flex items-center gap-3">
-          <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#2e4b6c]/60 sm:w-12" aria-hidden="true" />
+          <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#e2ceb0]/65 sm:w-12" aria-hidden="true" />
           <p
-            className="text-[clamp(0.84rem,2.6vw,0.98rem)] font-semibold uppercase tracking-[0.3em] text-[#163354]"
+            className="text-[clamp(0.84rem,2.6vw,0.98rem)] font-semibold uppercase tracking-[0.3em] text-[#70564e]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             {copy.eyebrow}
           </p>
-          <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#2e4b6c]/60 sm:w-12" aria-hidden="true" />
+          <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#e2ceb0]/65 sm:w-12" aria-hidden="true" />
         </div>
 
         <h2
-          className="mt-2.5 text-[clamp(3rem,11.2vw,4.7rem)] font-normal leading-[1.06] text-[#122c4a]"
+          className="mt-2.5 text-[clamp(3rem,11.2vw,4.7rem)] font-normal leading-[1.06] text-[#a86c6e]"
           style={{ fontFamily: 'var(--font-script)' }}
         >
           {copy.title}
         </h2>
 
-        <p className="mt-2.5 max-w-[29rem] text-balance text-[clamp(1.2rem,4.3vw,1.36rem)] italic font-semibold leading-[1.52] text-[#102946]">
+        <p className="mt-2.5 max-w-[29rem] text-balance text-[clamp(1.2rem,4.3vw,1.36rem)] italic font-semibold leading-[1.52] text-[#70564e]">
           {copy.subtitle}
         </p>
 
         <div className="mt-4 flex items-center gap-3" aria-hidden="true">
-          <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#4f6d8c]/45 sm:w-24" />
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-[#365476]" fill="currentColor">
+          <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#e2ceb0]/55 sm:w-24" />
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-[#c58a8a]" fill="currentColor">
             <path d="M12 21s-7-4.5-9.2-8.7C1.1 8.8 3.2 5 7 5c2.1 0 3.7 1.1 5 2.7C13.3 6.1 14.9 5 17 5c3.8 0 5.9 3.8 4.2 7.3C19 16.5 12 21 12 21z" />
           </svg>
-          <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#4f6d8c]/45 sm:w-24" />
+          <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#e2ceb0]/55 sm:w-24" />
         </div>
       </div>
 
@@ -323,7 +320,7 @@ export function BlessingsSection() {
           <EnvelopeShell>
             <div className="flex items-center justify-center">
               <h3
-                className="text-[clamp(2rem,7.2vw,2.9rem)] font-normal leading-none text-[#122c4a]"
+                className="text-[clamp(2rem,7.2vw,2.9rem)] font-normal leading-none text-[#a86c6e]"
                 style={{ fontFamily: 'var(--font-script)' }}
               >
                 Your Blessing
@@ -339,13 +336,13 @@ export function BlessingsSection() {
               <div className="flex flex-col gap-1 sm:gap-2">
                 <label
                   htmlFor="blessing-name"
-                  className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#163354] sm:text-[0.76rem] sm:tracking-[0.2em]"
+                  className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#70564e] sm:text-[0.76rem] sm:tracking-[0.2em]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   Your Name
                 </label>
-                <div className="flex items-center gap-2.5 rounded-full border border-[#8ba3bd]/45 bg-white/88 px-3.5 py-2 shadow-[inset_0_1px_3px_rgba(24,44,68,0.05)] transition focus-within:border-[#36516e] focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(79,109,140,0.14)] sm:gap-3 sm:px-4 sm:py-2.5">
-                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#405d7e] sm:h-4.5 sm:w-4.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <div className="flex items-center gap-2.5 rounded-full border border-[#e2ccbe]/55 bg-white/90 px-3.5 py-2 shadow-[inset_0_1px_3px_rgba(142,102,96,0.05)] transition focus-within:border-[#c58a8a] focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(218,176,108,0.24)] sm:gap-3 sm:px-4 sm:py-2.5">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#c7a982] sm:h-4.5 sm:w-4.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <circle cx="12" cy="8" r="4" />
                     <path d="M4 21a8 8 0 0 1 16 0" />
                   </svg>
@@ -358,7 +355,7 @@ export function BlessingsSection() {
                       if (error) setError('');
                     }}
                     placeholder="Enter your name"
-                    className="w-full bg-transparent text-[1.1rem] font-semibold text-[#0c223c] placeholder:font-medium placeholder:italic placeholder:text-[#5e7791] focus:outline-none sm:text-[1.24rem]"
+                    className="w-full bg-transparent text-[1.1rem] font-semibold text-[#5a423a] placeholder:font-medium placeholder:italic placeholder:text-[#b99f83] focus:outline-none sm:text-[1.24rem]"
                   />
                 </div>
               </div>
@@ -366,7 +363,7 @@ export function BlessingsSection() {
               {/* With Love From pills with crisp inline icons */}
               <div className="flex flex-col gap-1 sm:gap-2">
                 <span
-                  className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#163354] sm:text-[0.76rem] sm:tracking-[0.2em]"
+                  className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#70564e] sm:text-[0.76rem] sm:tracking-[0.2em]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   With Love From
@@ -382,8 +379,8 @@ export function BlessingsSection() {
                         aria-pressed={active}
                         className={`inline-flex cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.84rem] font-semibold transition-all duration-300 focus:outline-none sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-[0.9rem] ${
                           active
-                            ? 'bg-gradient-to-b from-[#4c6b8e] to-[#2e4a69] text-[#faf7f2] shadow-[0_6px_16px_rgba(24,44,68,0.22)]'
-                            : 'border border-[#8ba3bd]/45 bg-white/86 text-[#163354] hover:border-[#4f6d8c]/60 hover:bg-white'
+                            ? 'glitter-gold-pill text-[#543a24]'
+                            : 'border border-[#e2ccbe]/55 bg-white/88 text-[#5a423a] hover:border-[#c58a8a]/70 hover:bg-white'
                         }`}
                       >
                         <RelationIcon type={item.icon} active={active} />
@@ -398,13 +395,13 @@ export function BlessingsSection() {
               <div className="flex flex-col gap-1 sm:gap-2">
                 <label
                   htmlFor="blessing-message"
-                  className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#163354] sm:text-[0.76rem] sm:tracking-[0.2em]"
+                  className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#70564e] sm:text-[0.76rem] sm:tracking-[0.2em]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   Your Blessing
                 </label>
-                <div className="flex items-start gap-2.5 rounded-[1.1rem] border border-[#8ba3bd]/45 bg-white/88 px-3.5 py-2 shadow-[inset_0_1px_3px_rgba(24,44,68,0.05)] transition focus-within:border-[#36516e] focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(79,109,140,0.14)] sm:gap-3 sm:rounded-[1.2rem] sm:px-4 sm:py-3">
-                  <svg viewBox="0 0 24 24" className="mt-1 h-4 w-4 shrink-0 text-[#405d7e] sm:h-4.5 sm:w-4.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <div className="flex items-start gap-2.5 rounded-[1.1rem] border border-[#e2ccbe]/55 bg-white/90 px-3.5 py-2 shadow-[inset_0_1px_3px_rgba(142,102,96,0.05)] transition focus-within:border-[#c58a8a] focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(218,176,108,0.24)] sm:gap-3 sm:rounded-[1.2rem] sm:px-4 sm:py-3">
+                  <svg viewBox="0 0 24 24" className="mt-1 h-4 w-4 shrink-0 text-[#c7a982] sm:h-4.5 sm:w-4.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M12 20h9" />
                     <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
                   </svg>
@@ -417,28 +414,28 @@ export function BlessingsSection() {
                       if (error) setError('');
                     }}
                     placeholder="Write a wish for Aalind & Roshni..."
-                    className="w-full resize-none bg-transparent text-[1.08rem] font-semibold leading-snug text-[#0c223c] placeholder:font-medium placeholder:italic placeholder:text-[#5e7791] focus:outline-none sm:text-[1.22rem] sm:leading-relaxed"
+                    className="w-full resize-none bg-transparent text-[1.08rem] font-semibold leading-snug text-[#5a423a] placeholder:font-medium placeholder:italic placeholder:text-[#b99f83] focus:outline-none sm:text-[1.22rem] sm:leading-relaxed"
                   />
                 </div>
               </div>
 
               {error && (
-                <p className="text-center text-[0.95rem] italic font-semibold text-[#8a3b3b]" role="alert">
+                <p className="text-center text-[0.95rem] italic font-semibold text-[#9a2e38]" role="alert">
                   {error}
                 </p>
               )}
 
-              {/* Champagne-gold rimmed deep navy submit pill */}
+              {/* Champagne-gold rimmed deep rosewood submit pill */}
               <div className="mt-1 flex justify-center">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="blessing-gold-cta inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-8 py-3 text-[0.76rem] font-semibold uppercase tracking-[0.18em] text-[#faf7f2] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-wait disabled:opacity-75 focus:outline-none sm:w-auto sm:gap-2.5 sm:px-12 sm:py-3.5 sm:text-[0.82rem] sm:tracking-[0.2em]"
+                  className="blessing-gold-cta inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-8 py-3 text-[0.76rem] font-semibold uppercase tracking-[0.18em] text-[#f5f0e6] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-wait disabled:opacity-75 focus:outline-none sm:w-auto sm:gap-2.5 sm:px-12 sm:py-3.5 sm:text-[0.82rem] sm:tracking-[0.2em]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   <svg
                     viewBox="0 0 24 24"
-                    className="h-4.5 w-4.5 text-[#e6eff7]"
+                    className="h-4.5 w-4.5 text-[#fae6bf]"
                     fill={totalHearts > 0 ? 'currentColor' : 'none'}
                     stroke="currentColor"
                     strokeWidth="1.8"
@@ -469,7 +466,7 @@ export function BlessingsSection() {
           >
             <div className="flex flex-col items-center py-4 text-center">
               <div className="flex items-center justify-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-b from-[#4f6c8b] to-[#2e4a69] text-[#faf7f2] shadow-[0_10px_22px_rgba(24,44,68,0.24)]">
+                <span className="glitter-gold-pill flex h-12 w-12 items-center justify-center rounded-full text-[#543a24]">
                   <svg
                     viewBox="0 0 24 24"
                     className="h-6 w-6"
@@ -486,22 +483,22 @@ export function BlessingsSection() {
               </div>
 
               <h3
-                className="mt-5 text-[clamp(2.45rem,8.8vw,3.2rem)] font-normal leading-tight text-[#122c4a]"
+                className="mt-5 text-[clamp(2.45rem,8.8vw,3.2rem)] font-normal leading-tight text-[#a86c6e]"
                 style={{ fontFamily: 'var(--font-script)' }}
               >
                 Thank you, {submittedName}
               </h3>
 
-              <p className="mt-3 max-w-[25rem] text-balance text-[clamp(1.2rem,4.3vw,1.34rem)] italic font-semibold leading-[1.55] text-[#102946]">
+              <p className="mt-3 max-w-[25rem] text-balance text-[clamp(1.2rem,4.3vw,1.34rem)] italic font-semibold leading-[1.55] text-[#70564e]">
                 {copy.confirmationMessage}
               </p>
 
               {/* Collected hearts sealed badge */}
               {sealedHearts > 0 && (
-                <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#8ba3bd]/55 bg-white/88 px-5 py-2 text-[#122c4a] shadow-sm">
+                <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#d9c9b6]/65 bg-white/90 px-5 py-2 text-[#a86c6e] shadow-sm">
                   <svg
                     viewBox="0 0 24 24"
-                    className="h-4 w-4 text-[#2c4a6b]"
+                    className="h-4 w-4 text-[#c58a8a]"
                     fill="currentColor"
                     aria-hidden="true"
                   >
@@ -519,7 +516,7 @@ export function BlessingsSection() {
               <button
                 type="button"
                 onClick={handleSendAnother}
-                className="mt-7 inline-flex cursor-pointer items-center justify-center rounded-full border border-[#8ba3bd]/60 bg-white/92 px-8 py-3 text-[0.76rem] font-semibold uppercase tracking-[0.22em] text-[#143050] shadow-[0_6px_18px_rgba(24,44,68,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3c5673]/70 hover:bg-white hover:text-[#0c223c] active:translate-y-0 focus:outline-none"
+                className="mt-7 inline-flex cursor-pointer items-center justify-center rounded-full border border-[#d9c9b6]/65 bg-white/92 px-8 py-3 text-[0.76rem] font-semibold uppercase tracking-[0.22em] text-[#5a423a] shadow-[0_6px_18px_rgba(142,102,96,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c58a8a]/80 hover:bg-white hover:text-[#7d634a] active:translate-y-0 focus:outline-none"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 {copy.sendAnotherLabel}

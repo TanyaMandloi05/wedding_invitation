@@ -7,7 +7,6 @@ import {
 } from '../utils/calendar.js';
 import { ScratchHeart } from '../components/ui/ScratchHeart.jsx';
 import { SaveTheDateCalendar } from '../components/ui/SaveTheDateCalendar.jsx';
-import { DelicateFloralSprig } from '../components/ui/BotanicalArtwork.jsx';
 
 /**
  * Section 2 — Modern, seamless, borderless Date Reveal.
@@ -62,17 +61,12 @@ export function DateReveal({ resetKey = 0 }) {
       className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden px-6 py-24 text-center sm:px-10 md:px-16"
       aria-label="Scratch to reveal our special date"
     >
-      {/* Delicate minimalist botanical sprig resting gently along the left edge */}
-      <DelicateFloralSprig
-        className="pointer-events-none absolute -left-16 top-1/2 w-52 -translate-y-1/2 rotate-12 opacity-45 sm:-left-10 sm:w-64"
-      />
-
       {/* Subtle ambient glow softly anchoring the center */}
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[40rem] sm:w-[40rem]"
         style={{
           background:
-            'radial-gradient(closest-side, rgba(255, 254, 251, 0.72) 0%, rgba(226, 236, 246, 0.25) 60%, transparent 100%)',
+            'radial-gradient(closest-side, rgba(245, 240, 230, 0.78) 0%, rgba(247, 198, 199, 0.28) 60%, transparent 100%)',
         }}
         aria-hidden="true"
       />
@@ -84,19 +78,19 @@ export function DateReveal({ resetKey = 0 }) {
           headVisible ? 'reveal-visible' : ''
         }`}
       >
-        <p className="text-[clamp(1.24rem,4.6vw,1.44rem)] italic font-semibold tracking-[0.02em] text-[#102946]">
+        <p className="text-[clamp(1.24rem,4.6vw,1.44rem)] italic font-semibold tracking-[0.02em] text-[#70564e]">
           {dateReveal.eyebrow}
         </p>
 
         <h2
-          className="mt-2 text-[clamp(3.1rem,11.5vw,4.6rem)] font-normal leading-[1.05] text-[#122c4a]"
+          className="mt-2 text-[clamp(3.1rem,11.5vw,4.6rem)] font-normal leading-[1.05] text-[#a86c6e]"
           style={{ fontFamily: 'var(--font-script)' }}
         >
           {dateReveal.scriptTitle}
         </h2>
 
         <p
-          className="mt-2 text-[clamp(0.88rem,2.7vw,1.04rem)] font-semibold uppercase tracking-[0.3em] text-[#163354]"
+          className="mt-2 text-[clamp(0.88rem,2.7vw,1.04rem)] font-semibold uppercase tracking-[0.3em] text-[#70564e]"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           {dateReveal.subtitle}
@@ -131,12 +125,12 @@ export function DateReveal({ resetKey = 0 }) {
       {/* Minimalist interaction cue -> post-reveal keepsake + Save the Date */}
       <div className="relative z-10 mt-7 flex min-h-[6rem] flex-col items-center justify-start gap-3">
         {!revealed ? (
-          <p className="max-w-[22rem] text-balance text-[clamp(1.18rem,4.2vw,1.34rem)] italic font-semibold text-[#102946]">
+          <p className="max-w-[22rem] text-balance text-[clamp(1.18rem,4.2vw,1.34rem)] italic font-semibold text-[#70564e]">
             {dateReveal.hint}
           </p>
         ) : (
           <div className="date-bloom flex w-full flex-col items-center gap-3">
-            <p className="max-w-[24rem] text-balance text-[clamp(1.18rem,4.2vw,1.34rem)] italic font-semibold text-[#102946]">
+            <p className="max-w-[24rem] text-balance text-[clamp(1.18rem,4.2vw,1.34rem)] italic font-semibold text-[#70564e]">
               {dateReveal.revealedMessage}
             </p>
 
@@ -145,12 +139,12 @@ export function DateReveal({ resetKey = 0 }) {
               type="button"
               onClick={() => setCalendarOpen((prev) => !prev)}
               aria-expanded={calendarOpen}
-              className="mt-2 inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-[#5f7b99]/35 bg-gradient-to-b from-[#55718f] to-[#3f5873] px-7 py-3 text-[0.76rem] font-medium uppercase tracking-[0.24em] text-[#faf7f2] shadow-[0_10px_26px_rgba(44,64,86,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5f7c9b] hover:to-[#466280] hover:shadow-[0_14px_30px_rgba(44,64,86,0.28)] active:translate-y-0 focus:outline-none sm:px-8 sm:py-3.5 sm:text-[0.8rem]"
+              className="blessing-gold-cta mt-2 inline-flex cursor-pointer items-center gap-2.5 rounded-full px-7 py-3 text-[0.76rem] font-semibold uppercase tracking-[0.24em] text-[#f5f0e6] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none sm:px-8 sm:py-3.5 sm:text-[0.8rem]"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               <svg
                 viewBox="0 0 24 24"
-                className="h-4 w-4 text-[#e5eef7]"
+                className="h-4 w-4 text-[#f5f0e6]"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.6"
@@ -175,7 +169,7 @@ export function DateReveal({ resetKey = 0 }) {
                     href={googleCalendarUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#8ba3bd]/45 bg-[#faf7f2]/85 px-4 py-2 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-[#2e4660] shadow-sm backdrop-blur-sm transition hover:border-[#435d78]/60 hover:bg-white"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#d9c9b6]/55 bg-[#fcf9f4]/90 px-4 py-2 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-[#5a423a] shadow-sm backdrop-blur-sm transition hover:border-[#c58a8a]/75 hover:bg-white"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     Google Calendar
@@ -183,13 +177,13 @@ export function DateReveal({ resetKey = 0 }) {
                   <button
                     type="button"
                     onClick={handleDownloadIcs}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#8ba3bd]/45 bg-[#faf7f2]/85 px-4 py-2 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-[#2e4660] shadow-sm backdrop-blur-sm transition hover:border-[#435d78]/60 hover:bg-white focus:outline-none"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#d9c9b6]/55 bg-[#fcf9f4]/90 px-4 py-2 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-[#5a423a] shadow-sm backdrop-blur-sm transition hover:border-[#c58a8a]/75 hover:bg-white focus:outline-none"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     Apple / Outlook (.ics)
                   </button>
                 </div>
-                <p className="text-[0.88rem] italic text-[#5c6f82]">
+                <p className="text-[0.88rem] italic text-[#8a6d62]">
                   {icsDownloaded
                     ? 'Calendar file downloaded — tap to add with reminders.'
                     : 'Includes automatic reminders 1 week & 1 day before.'}
@@ -200,7 +194,7 @@ export function DateReveal({ resetKey = 0 }) {
             <button
               type="button"
               onClick={handleReset}
-              className="mt-2 cursor-pointer border-b border-[#5b7694]/45 pb-0.5 text-[0.7rem] uppercase tracking-[0.26em] text-[#4c6784] transition hover:border-[#223447] hover:text-[#223447] focus:outline-none"
+              className="mt-2 cursor-pointer border-b border-[#c58a8a]/55 pb-0.5 text-[0.7rem] uppercase tracking-[0.26em] text-[#7a5c53] transition hover:border-[#5a423a] hover:text-[#5a423a] focus:outline-none"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               {dateReveal.resetLabel}

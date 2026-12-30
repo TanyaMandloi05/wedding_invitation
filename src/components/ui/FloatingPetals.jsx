@@ -2,11 +2,11 @@
  * Delicate translucent floating petals layered softly over AtmosphericCanvas.
  */
 const PETALS = [
-  { left: '8%', size: 15, duration: '21s', delay: '-2s', sway: '42px', spin: '190deg', opacity: 0.44, color: '#eef4fa', blur: '0px' },
-  { left: '20%', size: 11, duration: '26s', delay: '-11s', sway: '-28px', spin: '-160deg', opacity: 0.32, color: '#dce8f4', blur: '1px' },
-  { left: '74%', size: 14, duration: '23s', delay: '-7s', sway: '-36px', spin: '210deg', opacity: 0.38, color: '#f3ede3', blur: '0.4px' },
-  { left: '86%', size: 17, duration: '20s', delay: '-13s', sway: '34px', spin: '-185deg', opacity: 0.42, color: '#e6eff8', blur: '0px' },
-  { left: '93%', size: 10, duration: '25s', delay: '-4s', sway: '-24px', spin: '140deg', opacity: 0.3, color: '#f5efe5', blur: '1.2px' },
+  { left: '8%', size: 15, duration: '21s', delay: '-2s', sway: '42px', spin: '190deg', opacity: 0.5, color: '#f7c6c7', blur: '0px' },
+  { left: '20%', size: 11, duration: '26s', delay: '-11s', sway: '-28px', spin: '-160deg', opacity: 0.42, color: '#fadadd', blur: '1px' },
+  { left: '74%', size: 14, duration: '23s', delay: '-7s', sway: '-36px', spin: '210deg', opacity: 0.48, color: '#f7c6c7', blur: '0.4px' },
+  { left: '86%', size: 17, duration: '20s', delay: '-13s', sway: '34px', spin: '-185deg', opacity: 0.46, color: '#f2cfd3', blur: '0px' },
+  { left: '93%', size: 10, duration: '25s', delay: '-4s', sway: '-24px', spin: '140deg', opacity: 0.36, color: '#fce8ea', blur: '1.2px' },
 ];
 
 export function FloatingPetals() {

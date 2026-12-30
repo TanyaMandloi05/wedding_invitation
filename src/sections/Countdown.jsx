@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { weddingData } from '../data/wedding.js';
 import { useScrollReveal } from '../hooks/useScrollReveal.js';
-import { DelicateFloralSprig } from '../components/ui/BotanicalArtwork.jsx';
 
 function getTimeRemaining(targetIso) {
   const targetMs = new Date(targetIso).getTime();
@@ -51,18 +50,12 @@ export function Countdown() {
       className="relative flex min-h-[82dvh] w-full flex-col items-center justify-center overflow-hidden px-6 py-24 text-center sm:px-10 md:px-16"
       aria-label="Countdown to the wedding day"
     >
-      {/* Delicate botanical sprig resting quietly on the upper-right margin */}
-      <DelicateFloralSprig
-        flip
-        className="pointer-events-none absolute -right-14 top-10 w-52 opacity-55 sm:-right-8 sm:top-14 sm:w-64"
-      />
-
-      {/* Soft ambient luminous pearl halo behind the countdown */}
+      {/* Soft ambient luminous cream halo behind the countdown */}
       <div
         className="glow-breathe pointer-events-none absolute left-1/2 top-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[36rem] sm:w-[42rem]"
         style={{
           background:
-            'radial-gradient(closest-side, rgba(255, 254, 251, 0.78) 0%, rgba(232, 240, 248, 0.25) 60%, transparent 100%)',
+            'radial-gradient(closest-side, rgba(245, 240, 230, 0.8) 0%, rgba(247, 198, 199, 0.28) 60%, transparent 100%)',
         }}
         aria-hidden="true"
       />
@@ -75,14 +68,14 @@ export function Countdown() {
         }`}
       >
         <p
-          className="text-[clamp(0.82rem,2.5vw,1rem)] font-semibold uppercase tracking-[0.32em] text-[#163354]"
+          className="text-[clamp(0.82rem,2.5vw,1rem)] font-semibold uppercase tracking-[0.32em] text-[#70564e]"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           {countdown.eyebrow}
         </p>
 
         <h2
-          className="mt-3 text-[clamp(2.85rem,10.5vw,4.35rem)] font-normal leading-[1.08] text-[#122c4a]"
+          className="mt-3 text-[clamp(2.85rem,10.5vw,4.35rem)] font-normal leading-[1.08] text-[#a86c6e]"
           style={{ fontFamily: 'var(--font-script)' }}
         >
           {time.isComplete ? countdown.completedTitle : countdown.title}
@@ -108,18 +101,18 @@ export function Countdown() {
               {/* Whisper-thin vertical fade divider between units */}
               {idx > 0 && (
                 <span
-                  className="pointer-events-none absolute left-0 top-1/2 h-12 w-[1px] -translate-y-1/2 bg-gradient-to-b from-transparent via-[#8ba3bd]/45 to-transparent sm:h-16"
+                  className="pointer-events-none absolute left-0 top-1/2 h-12 w-[1px] -translate-y-1/2 bg-gradient-to-b from-transparent via-[#e2ceb0]/50 to-transparent sm:h-16"
                   aria-hidden="true"
                 />
               )}
 
               <span
-                className="tabular-nums text-[clamp(1.95rem,8.4vw,3.7rem)] font-semibold leading-none tracking-[0.04em] text-[#122c4a]"
+                className="tabular-nums text-[clamp(1.95rem,8.4vw,3.7rem)] font-semibold leading-none tracking-[0.04em] text-[#a86c6e]"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 {unit.value}
               </span>
-              <span className="mt-3 text-[clamp(0.95rem,3.3vw,1.1rem)] italic font-semibold tracking-[0.08em] text-[#102946]">
+              <span className="mt-3 text-[clamp(0.95rem,3.3vw,1.1rem)] italic font-semibold tracking-[0.08em] text-[#70564e]">
                 {unit.label}
               </span>
             </div>
@@ -135,8 +128,8 @@ export function Countdown() {
         }`}
         style={{ transitionDelay: '220ms' }}
       >
-        <span className="h-1 w-1 rounded-full bg-[#7c97b3]/70" aria-hidden="true" />
-        <p className="max-w-[28rem] text-balance text-[clamp(1.22rem,4.5vw,1.4rem)] italic font-semibold leading-[1.58] text-[#102946]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#e2ceb0]/80" aria-hidden="true" />
+        <p className="max-w-[28rem] text-balance text-[clamp(1.22rem,4.5vw,1.4rem)] italic font-semibold leading-[1.58] text-[#70564e]">
           {time.isComplete ? countdown.completedMessage : countdown.message}
         </p>
       </div>

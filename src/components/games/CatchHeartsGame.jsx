@@ -30,7 +30,7 @@ function HourglassIcon({ progress = 0, running = false }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-5 w-5 shrink-0 text-[#1d3a5c]"
+      className="h-5 w-5 shrink-0 text-[#70564e]"
       fill="none"
       aria-hidden="true"
     >
@@ -43,14 +43,14 @@ function HourglassIcon({ progress = 0, running = false }) {
         </clipPath>
         <linearGradient id="hgSandGrad" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#e8b85c" />
-          <stop offset="55%" stopColor="#cf9339" />
-          <stop offset="100%" stopColor="#b07520" />
+          <stop offset="55%" stopColor="#dfc196" />
+          <stop offset="100%" stopColor="#c9a97c" />
         </linearGradient>
       </defs>
 
       {/* Soft glass tint inside bulbs for strong visual contrast */}
-      <path d="M6.4 3.4h11.2c0 4-2.5 6.4-5.6 8.3-3.1-1.9-5.6-4.3-5.6-8.3Z" fill="#eef4fa" opacity="0.9" />
-      <path d="M12 12.3c3.1 1.9 5.6 4.3 5.6 8.3H6.4c0-4 2.5-6.4 5.6-8.3Z" fill="#eef4fa" opacity="0.9" />
+      <path d="M6.4 3.4h11.2c0 4-2.5 6.4-5.6 8.3-3.1-1.9-5.6-4.3-5.6-8.3Z" fill="#fbf0ed" opacity="0.95" />
+      <path d="M12 12.3c3.1 1.9 5.6 4.3 5.6 8.3H6.4c0-4 2.5-6.4 5.6-8.3Z" fill="#fbf0ed" opacity="0.95" />
 
       {/* Top bulb draining golden sand */}
       {topHeight > 0.15 && (
@@ -85,14 +85,14 @@ function HourglassIcon({ progress = 0, running = false }) {
             y1="11.6"
             x2="12"
             y2={Math.max(12.8, bottomPeakY + 0.4)}
-            stroke="#c98b2c"
+            stroke="#d9bc92"
             strokeWidth="1.9"
             strokeDasharray="2 1.8"
             strokeLinecap="round"
             className="hourglass-sand-stream"
           />
           <circle cx="10.7" cy={Math.max(13.2, bottomPeakY)} r="0.6" fill="#e8b85c" className="hourglass-grain-l" />
-          <circle cx="13.3" cy={Math.max(13.2, bottomPeakY)} r="0.6" fill="#cf9339" className="hourglass-grain-r" />
+          <circle cx="13.3" cy={Math.max(13.2, bottomPeakY)} r="0.6" fill="#dfc196" className="hourglass-grain-r" />
         </>
       )}
 
@@ -269,12 +269,12 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
         <RibbonBanner title="Catch the Hearts" />
       </div>
 
-      {/* Dreamy arched cloud-sky arena */}
+      {/* Dreamy arched blush-pink & gold cloud-sky arena */}
       <div
-        className="relative overflow-hidden rounded-t-[3.6rem] rounded-b-[2rem] border border-white/85 px-4 pb-0 pt-13 shadow-[0_24px_60px_rgba(24,44,68,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] sm:rounded-t-[4.8rem] sm:px-7"
+        className="relative overflow-hidden rounded-t-[3.6rem] rounded-b-[2rem] border border-[#f5e1c3]/80 px-4 pb-0 pt-13 shadow-[0_24px_60px_rgba(142,102,96,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] sm:rounded-t-[4.8rem] sm:px-7"
         style={{
           background:
-            'radial-gradient(ellipse 85% 65% at 50% 82%, rgba(255,252,246,0.92) 0%, rgba(214,228,242,0.72) 48%, transparent 78%), linear-gradient(180deg, #9fb8d4 0%, #bfd2e5 44%, #dce7f2 78%, #f4efe8 100%)',
+            'radial-gradient(ellipse 85% 65% at 50% 82%, rgba(245,240,230,0.94) 0%, rgba(246,214,212,0.72) 48%, transparent 78%), linear-gradient(180deg, #f5d4da 0%, #fae2e5 44%, #fef0ef 78%, #fff8f4 100%)',
         }}
       >
         {/* Subtle soft cloud puffs & ambient sparkles */}
@@ -289,8 +289,8 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
 
         {/* Subtle frosted side status pills — exact matching height & typography */}
         <div className="relative z-10 flex items-center justify-between gap-2 px-1">
-          <div className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/90 bg-white/80 px-3.5 text-[#122c4a] shadow-[0_4px_12px_rgba(24,44,68,0.08)] backdrop-blur-sm">
-            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#365476]" fill="currentColor" aria-hidden="true">
+          <div className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/90 bg-[#fcf9f4]/84 px-3.5 text-[#a86c6e] shadow-[0_4px_12px_rgba(142,102,96,0.08)] backdrop-blur-sm">
+            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#cf8e98]" fill="currentColor" aria-hidden="true">
               <path d="M12 21s-7-4.5-9.2-8.7C1.1 8.8 3.2 5 7 5c2.1 0 3.7 1.1 5 2.7C13.3 6.1 14.9 5 17 5c3.8 0 5.9 3.8 4.2 7.3C19 16.5 12 21 12 21z" />
             </svg>
             <span
@@ -301,7 +301,7 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
             </span>
           </div>
 
-          <div className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/90 bg-white/80 px-3.5 text-[#122c4a] shadow-[0_4px_12px_rgba(24,44,68,0.08)] backdrop-blur-sm">
+          <div className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/90 bg-[#fcf9f4]/84 px-3.5 text-[#a86c6e] shadow-[0_4px_12px_rgba(142,102,96,0.08)] backdrop-blur-sm">
             <HourglassIcon
               progress={status === 'done' ? 1 : status === 'idle' ? 0 : sandProgress}
               running={status === 'playing'}
@@ -315,7 +315,7 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
           </div>
         </div>
 
-        <p className="relative z-10 mt-1 text-center text-[1.06rem] italic font-semibold text-[#102946]/90 sm:text-[1.14rem]">
+        <p className="relative z-10 mt-1 text-center text-[1.06rem] italic font-semibold text-[#70564e] sm:text-[1.14rem]">
           {status === 'playing'
             ? `Round: ${roundScore} caught — tap fast!`
             : 'Collect as many hearts as you can!'}
@@ -328,13 +328,13 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
         >
           {status === 'idle' && (
             <div className="relative z-20 flex flex-col items-center px-4 pb-20 text-center">
-              <p className="max-w-[18rem] text-balance text-[1.12rem] italic font-semibold leading-[1.45] text-[#102946]">
+              <p className="max-w-[18rem] text-balance text-[1.12rem] italic font-semibold leading-[1.45] text-[#70564e]">
                 Play as many rounds as you like — every heart flies into your blessing below!
               </p>
               <button
                 type="button"
                 onClick={startGame}
-                className="blessing-gold-cta mt-4 cursor-pointer whitespace-nowrap rounded-full px-7 py-2.5 text-[0.76rem] font-semibold uppercase tracking-[0.2em] text-[#faf7f2] transition hover:-translate-y-0.5 active:translate-y-0 focus:outline-none"
+                className="blessing-gold-cta mt-4 cursor-pointer whitespace-nowrap rounded-full px-7 py-2.5 text-[0.76rem] font-semibold uppercase tracking-[0.2em] text-[#f5f0e6] transition hover:-translate-y-0.5 active:translate-y-0 focus:outline-none"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 Start Game
@@ -365,11 +365,11 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
                     style={{ width: `${h.size}px`, height: `${h.size}px` }}
                     className={
                       isGold
-                        ? 'drop-shadow-[0_0_14px_rgba(244,210,132,0.95)]'
-                        : 'drop-shadow-[0_8px_14px_rgba(24,44,68,0.34)]'
+                        ? 'drop-shadow-[0_0_14px_rgba(244,208,128,0.95)]'
+                        : 'drop-shadow-[0_8px_14px_rgba(142,102,96,0.34)]'
                     }
-                    fill={isGold ? '#fff8e3' : '#2e4e73'}
-                    stroke={isGold ? '#e8c882' : '#7ea0c4'}
+                    fill={isGold ? '#fff8e3' : '#c58a8a'}
+                    stroke={isGold ? '#e4b868' : '#ebb6ba'}
                     strokeWidth={isGold ? '1.35' : '0.8'}
                   >
                     <path d="M12 21s-7-4.5-9.2-8.7C1.1 8.8 3.2 5 7 5c2.1 0 3.7 1.1 5 2.7C13.3 6.1 14.9 5 17 5c3.8 0 5.9 3.8 4.2 7.3C19 16.5 12 21 12 21z" />
@@ -381,22 +381,22 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
           {status === 'done' && (
             <div className="date-bloom relative z-20 flex flex-col items-center px-4 pb-6 text-center">
               <p
-                className="text-[0.74rem] font-semibold uppercase tracking-[0.26em] text-[#163354]"
+                className="text-[0.74rem] font-semibold uppercase tracking-[0.26em] text-[#70564e]"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 Round Complete!
               </p>
               <h4
-                className="mt-1 text-[clamp(2.1rem,7vw,2.65rem)] font-normal leading-tight text-[#122c4a]"
+                className="mt-1 text-[clamp(2.1rem,7vw,2.65rem)] font-normal leading-tight text-[#a86c6e]"
                 style={{ fontFamily: 'var(--font-script)' }}
               >
                 +{roundScore} {roundScore === 1 ? 'heart' : 'hearts'} caught!
               </h4>
-              <p className="mt-1 max-w-[20rem] text-balance text-[1.08rem] italic font-semibold text-[#102946]">
+              <p className="mt-1 max-w-[20rem] text-balance text-[1.08rem] italic font-semibold text-[#70564e]">
                 {totalHearts > 0 ? (
                   <>
                     Total collected:{' '}
-                    <strong className="not-italic font-semibold text-[#0c223c]">
+                    <strong className="not-italic font-semibold text-[#5a423a]">
                       {totalHearts} {totalHearts === 1 ? 'heart' : 'hearts'}
                     </strong>{' '}
                     — they&rsquo;ll fly into your blessing below!
@@ -408,7 +408,7 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
               <button
                 type="button"
                 onClick={startGame}
-                className="blessing-gold-cta mt-4 cursor-pointer whitespace-nowrap rounded-full px-7 py-2.5 text-[0.76rem] font-semibold uppercase tracking-[0.2em] text-[#faf7f2] transition hover:-translate-y-0.5 active:translate-y-0 focus:outline-none"
+                className="blessing-gold-cta mt-4 cursor-pointer whitespace-nowrap rounded-full px-7 py-2.5 text-[0.76rem] font-semibold uppercase tracking-[0.2em] text-[#f5f0e6] transition hover:-translate-y-0.5 active:translate-y-0 focus:outline-none"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 Play Again
@@ -433,11 +433,11 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
                   '--by': f.dy,
                   '--barc': f.arc,
                   filter: isGold
-                    ? 'drop-shadow(0 0 12px rgba(246, 214, 136, 0.95))'
-                    : 'drop-shadow(0 6px 12px rgba(24, 44, 68, 0.35))',
+                    ? 'drop-shadow(0 0 12px rgba(244, 208, 128, 0.95))'
+                    : 'drop-shadow(0 6px 12px rgba(142, 102, 96, 0.35))',
                 }}
-                fill={isGold ? '#fff8e3' : '#2e4e73'}
-                stroke={isGold ? '#e8c882' : '#7ea0c4'}
+                fill={isGold ? '#fff8e3' : '#c58a8a'}
+                stroke={isGold ? '#e4b868' : '#ebb6ba'}
                 strokeWidth={isGold ? '1.35' : '0.8'}
                 aria-hidden="true"
               >

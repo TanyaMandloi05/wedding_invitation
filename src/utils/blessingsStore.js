@@ -75,11 +75,13 @@ export async function addBlessing({ name, relation, message, hearts = 0 }) {
   if (REMOTE_URL) {
     const response = await fetch(REMOTE_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      // Use text/plain to avoid CORS preflight OPTIONS requests rejected by Google Apps Script
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'create', blessing: newEntry }),
     });
-    if (!response.ok) {
-      throw new Error('Could not send your blessing right now. Please try again.');
+    const data = await response.json().catch(() => null);
+    if (!response.ok || data?.ok === false) {
+      throw new Error(data?.error || 'Could not send your blessing right now. Please try again.');
     }
     return newEntry;
   }
@@ -129,7 +131,7 @@ export async function toggleBlessingFavorite(id, favorite, passcode) {
   if (REMOTE_URL) {
     const response = await fetch(REMOTE_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'favorite', id, favorite, passcode }),
     });
     const data = await response.json().catch(() => null);
@@ -153,7 +155,7 @@ export async function deletePrivateBlessing(id, passcode) {
   if (REMOTE_URL) {
     const response = await fetch(REMOTE_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'delete', id, passcode }),
     });
     const data = await response.json().catch(() => null);

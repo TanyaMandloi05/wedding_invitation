@@ -1,13 +1,17 @@
-import { useCallback, useId, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
- * Full-viewport translucent frosted opening veil tied with a slender satin
- * ribbon and bow. Displays the live AtmosphericCanvas seamlessly right through
- * the veil with ZERO center split; smoothly parts open edge-to-edge on tap.
+ * Full-viewport translucent cream/blush opening veil with:
+ *   1. A complete 100% edge-to-edge horizontal blush satin ribbon spanning
+ *      every screen width cleanly (phone, laptop, and ultrawide desktop).
+ *   2. Exact photorealistic blush satin bow & scalloped champagne-gold
+ *      interlocking-hearts wax seal.
+ *   3. Natural multi-step human untying choreography on tap:
+ *      press & sparkle glint -> wax seal gently lifts off -> ribbon loosens,
+ *      rotates & pulls outward smoothly from both sides -> satin straps slip
+ *      off screen -> frosted veil flaps glide smoothly apart.
  */
 export function SilkVeilOpening({ onTap, onPartStart, onOpenComplete, promptText }) {
-  const reactId = useId();
-  const safeId = reactId.replace(/:/g, '');
   const [phase, setPhase] = useState('idle');
   const timersRef = useRef([]);
 
@@ -33,71 +37,94 @@ export function SilkVeilOpening({ onTap, onPartStart, onOpenComplete, promptText
       return;
     }
 
-    setPhase('untie');
+    // Phase 1: Brief tactile press + wax seal lifts free (0ms)
+    setPhase('unseal');
     timersRef.current.push(
+      // Phase 2: Hands smoothly tug & slip both ends of the silk bow outward (260ms)
+      window.setTimeout(() => {
+        setPhase('untie');
+      }, 260),
+      // Phase 3: Ribbon pulls wide & translucent veil flaps glide apart (940ms)
       window.setTimeout(() => {
         setPhase('parting');
         onPartStart?.();
-      }, 780),
+      }, 940),
+      // Phase 4: Clean unmount once curtains clear viewport (2320ms)
       window.setTimeout(() => {
         setPhase('done');
         onOpenComplete?.();
-      }, 2050)
+      }, 2320)
     );
   }, [phase, clearTimers, onTap, onPartStart, onOpenComplete]);
 
   if (phase === 'done') return null;
 
   const isIdle = phase === 'idle';
+  const isUnsealing = phase === 'unseal';
+  const isUntying = phase === 'untie' || phase === 'parting';
   const isParting = phase === 'parting';
 
   const curtainStyle = (side) => {
     const dir = side === 'left' ? -1 : 1;
     return {
       transform: isParting ? `translateX(${dir * 102}%)` : 'translateX(0%)',
-      transition: 'transform 1250ms cubic-bezier(0.65, 0, 0.2, 1)',
+      transition: 'transform 1300ms cubic-bezier(0.62, 0.02, 0.18, 1)',
     };
   };
 
-  const strapHStyle = (side) => {
+  // Horizontal full-viewport woven satin straps matched 1:1 from the bow photograph
+  const strapTileStyle = (side) => ({
+    top: '39.815%',
+    height: '14.583%',
+    width: '100vw',
+    backgroundImage: `url('/images/opening-strap-${side}.webp')`,
+    backgroundRepeat: 'repeat-x',
+    backgroundSize: 'auto 100%',
+    backgroundPosition: side === 'left' ? 'right center' : 'left center',
+    filter: 'drop-shadow(0 10px 18px rgba(142, 102, 96, 0.16))',
+  });
+
+  // Left/right bow halves slip outward, un-curl slightly, and drop softly like real silk pulling loose
+  const bowHalfStyle = (side) => {
     const dir = side === 'left' ? -1 : 1;
-    if (isIdle) return { transform: 'translateX(0%)', opacity: 1 };
+    if (isIdle) {
+      return {
+        transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1, 1)',
+        opacity: 1,
+        transition: 'transform 240ms ease',
+      };
+    }
+    if (isUnsealing) {
+      // Subtle finger-pinch anticipation tug before sliding free
+      return {
+        transform: `translate3d(${dir * 4}px, 1px, 0) rotate(${dir * -1}deg) scale(1.01, 0.98)`,
+        opacity: 1,
+        transition: 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)',
+      };
+    }
     return {
-      transform: `translateX(${dir * 115}%)`,
+      transform: `translate3d(${dir * 48}%, 26px, 0) rotate(${dir * -11}deg) scale(1.08, 0.86)`,
       opacity: 0,
-      transition: 'transform 820ms cubic-bezier(0.45, 0, 0.65, 1) 140ms, opacity 580ms ease 220ms',
+      transition:
+        'transform 980ms cubic-bezier(0.34, 0.06, 0.42, 1) 60ms, opacity 580ms ease 420ms',
     };
   };
 
-  const loopStyle = (side) => {
-    const dir = side === 'left' ? -1 : 1;
-    if (isIdle) return { transformOrigin: side === 'left' ? '194px 104px' : '206px 104px' };
+  // Wax seal pops delicately upward & forward like fingers peeling it gently loose
+  const sealStyle = () => {
+    if (isIdle) {
+      return {
+        transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1)',
+        opacity: 1,
+        filter: 'drop-shadow(0 6px 12px rgba(132, 86, 72, 0.28))',
+      };
+    }
     return {
-      transformOrigin: side === 'left' ? '194px 104px' : '206px 104px',
-      transform: `translate(${dir * 86}px, 24px) rotate(${dir * -20}deg) scale(1.22, 0.34)`,
+      transform: 'translate3d(0, -68px, 0) rotate(-14deg) scale(1.18)',
       opacity: 0,
-      transition: 'transform 760ms cubic-bezier(0.36, 0.04, 0.52, 1), opacity 520ms ease 180ms',
-    };
-  };
-
-  const tailStyle = (side) => {
-    const dir = side === 'left' ? -1 : 1;
-    if (isIdle) return { transformOrigin: side === 'left' ? '194px 110px' : '206px 110px' };
-    return {
-      transformOrigin: side === 'left' ? '194px 110px' : '206px 110px',
-      transform: `translate(${dir * 46}px, 82px) rotate(${dir * 16}deg)`,
-      opacity: 0,
-      transition: 'transform 820ms cubic-bezier(0.34, 0.04, 0.58, 1), opacity 520ms ease 180ms',
-    };
-  };
-
-  const knotStyle = () => {
-    if (isIdle) return { transformOrigin: '200px 106px' };
-    return {
-      transformOrigin: '200px 106px',
-      transform: 'scale(1.5, 0.25) translateY(6px)',
-      opacity: 0,
-      transition: 'transform 480ms ease 40ms, opacity 360ms ease 120ms',
+      filter: 'drop-shadow(0 20px 26px rgba(132, 86, 72, 0.14))',
+      transition:
+        'transform 640ms cubic-bezier(0.22, 0.9, 0.32, 1), opacity 420ms ease 200ms, filter 500ms ease',
     };
   };
 
@@ -108,228 +135,198 @@ export function SilkVeilOpening({ onTap, onPartStart, onOpenComplete, promptText
       aria-modal="true"
       aria-label="Open wedding invitation"
     >
-      {/* Left translucent frosted veil gliding smoothly apart over the live canvas */}
+      {/* Left translucent frosted veil curtain */}
       <div
         className="absolute inset-y-0 left-0 w-1/2 overflow-hidden"
         style={{
           ...curtainStyle('left'),
-          background: 'rgba(182, 200, 220, 0.24)',
-          backdropFilter: 'blur(3px)',
-          WebkitBackdropFilter: 'blur(3px)',
-          boxShadow: isParting ? '24px 0 60px rgba(34, 52, 72, 0.22)' : 'none',
+          background:
+            'linear-gradient(135deg, rgba(245, 240, 230, 0.64) 0%, rgba(247, 198, 199, 0.34) 100%)',
+          backdropFilter: 'blur(3.5px)',
+          WebkitBackdropFilter: 'blur(3.5px)',
+          boxShadow: isParting ? '24px 0 60px rgba(142, 102, 96, 0.22)' : 'none',
         }}
       />
 
-      {/* Right translucent frosted veil gliding smoothly apart over the live canvas */}
+      {/* Right translucent frosted veil curtain */}
       <div
         className="absolute inset-y-0 right-0 w-1/2 overflow-hidden"
         style={{
           ...curtainStyle('right'),
-          background: 'rgba(182, 200, 220, 0.24)',
-          backdropFilter: 'blur(3px)',
-          WebkitBackdropFilter: 'blur(3px)',
-          boxShadow: isParting ? '-24px 0 60px rgba(34, 52, 72, 0.22)' : 'none',
+          background:
+            'linear-gradient(225deg, rgba(245, 240, 230, 0.64) 0%, rgba(247, 198, 199, 0.34) 100%)',
+          backdropFilter: 'blur(3.5px)',
+          WebkitBackdropFilter: 'blur(3.5px)',
+          boxShadow: isParting ? '-24px 0 60px rgba(142, 102, 96, 0.22)' : 'none',
         }}
       />
 
-      {/* Slender horizontal dusty-blue silk ribbon */}
+      {/* Subtle delicate crease line right where the two veil flaps meet */}
       <div
-        className={`pointer-events-none absolute inset-x-0 top-1/2 flex h-[14px] -translate-y-1/2 sm:h-[16px] ${
-          isParting ? 'opacity-0' : 'opacity-100'
-        }`}
-        style={{ transition: 'opacity 300ms ease' }}
-      >
-        <div
-          className="relative h-full w-1/2 overflow-hidden"
-          style={{
-            ...strapHStyle('left'),
-            background:
-              'linear-gradient(180deg, rgba(226, 235, 245, 0.95) 0%, rgba(162, 182, 204, 0.95) 36%, rgba(124, 148, 174, 0.98) 72%, rgba(98, 120, 146, 0.92) 100%)',
-            boxShadow: '0 6px 18px rgba(62, 78, 96, 0.18)',
-          }}
-        >
-          <div className="silk-shimmer absolute inset-y-0 left-0 w-36 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
-        </div>
-        <div
-          className="relative h-full w-1/2 overflow-hidden"
-          style={{
-            ...strapHStyle('right'),
-            background:
-              'linear-gradient(180deg, rgba(226, 235, 245, 0.95) 0%, rgba(162, 182, 204, 0.95) 36%, rgba(124, 148, 174, 0.98) 72%, rgba(98, 120, 146, 0.92) 100%)',
-            boxShadow: '0 6px 18px rgba(62, 78, 96, 0.18)',
-          }}
-        />
-      </div>
+        className="pointer-events-none absolute inset-y-0 left-1/2 w-[1px] -translate-x-1/2 bg-gradient-to-b from-transparent via-[#d9c9b6]/55 to-transparent transition-opacity duration-500"
+        style={{ opacity: isParting ? 0 : 0.7 }}
+        aria-hidden="true"
+      />
 
-      {/* Whispered invitation title floating cleanly in luminous center space */}
+      {/* Whispered invitation title floating gracefully above the satin ribbon */}
       <div
-        className={`pointer-events-none absolute inset-x-0 top-[26%] flex flex-col items-center px-6 text-center transition-all duration-500 ${
-          isIdle ? 'opacity-100' : '-translate-y-4 opacity-0'
-        }`}
+        className={`pointer-events-none absolute inset-x-0 top-[15%] flex flex-col items-center px-6 text-center transition-all duration-600 sm:top-[14%] ${isIdle ? 'opacity-100' : '-translate-y-5 opacity-0'
+          }`}
       >
         <p
-          className="text-[0.76rem] font-semibold uppercase tracking-[0.36em] text-[#143050] sm:text-[0.84rem]"
-          style={{ fontFamily: 'var(--font-display)', textShadow: '0 1px 12px rgba(255,255,255,0.55)' }}
+          className="text-[0.76rem] font-semibold uppercase tracking-[0.38em] text-[#70564e] sm:text-[0.86rem]"
+          style={{
+            fontFamily: 'var(--font-display)',
+            textShadow: '0 1px 14px rgba(245,240,230,0.92)',
+          }}
         >
           Wedding Invitation
         </p>
         <p
-          className="mt-2.5 text-[clamp(2.6rem,9.4vw,4.1rem)] font-normal leading-none text-[#122c4a]"
-          style={{ fontFamily: 'var(--font-script)', textShadow: '0 2px 16px rgba(255,255,255,0.52)' }}
+          className="mt-2.5 text-[clamp(2.75rem,9.6vw,4.35rem)] font-normal leading-none text-[#a86c6e]"
+          style={{
+            fontFamily: 'var(--font-script)',
+            textShadow: '0 2px 18px rgba(245,240,230,0.92)',
+          }}
         >
           Aalind &amp; Roshni
         </p>
       </div>
 
-      {/* Interactive centered silk satin bow */}
-      <button
-        type="button"
-        onClick={isIdle ? handleTap : undefined}
-        disabled={!isIdle}
-        aria-label="Tap the bow to untie the ribbon and open the wedding invitation"
-        className={`group absolute left-1/2 top-1/2 w-[78vw] max-w-[24rem] -translate-x-1/2 -translate-y-[42%] focus:outline-none ${
-          isIdle ? 'cursor-pointer' : 'pointer-events-none'
-        }`}
-      >
+      {/* ─── FULL-WIDTH WOVEN SATIN RIBBON + BOW & WAX SEAL ─── */}
+      <div className="pointer-events-none absolute inset-x-0 top-[54%] flex -translate-y-1/2 items-center justify-center sm:top-[53%]">
         <div
-          className={`w-full transition-transform duration-300 ${
-            isIdle ? 'group-hover:scale-[1.04] group-active:scale-[0.96]' : ''
-          }`}
+          className="relative flex w-full items-center justify-center"
+          style={{ height: 'clamp(220px, 69vw, 430px)' }}
         >
-          <svg
-            viewBox="0 0 400 250"
-            className={`h-auto w-full overflow-visible ${isIdle ? 'ribbon-idle-breathe' : ''}`}
+          {/* Interactive centered 4:3 satin bow wrapper; seamless woven side straps attach directly to its edges so bow + straps move as ONE piece of silk! */}
+          <button
+            type="button"
+            onClick={isIdle ? handleTap : undefined}
+            disabled={!isIdle}
+            aria-label="Tap the wax seal bow to untie the ribbon and open the wedding invitation"
+            className={`group pointer-events-auto relative z-10 h-full aspect-[4/3] max-w-none shrink-0 focus:outline-none ${isIdle ? 'cursor-pointer' : 'pointer-events-none'
+              }`}
           >
-            <defs>
-              <linearGradient id={`sv-sheer-l-${safeId}`} x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#f5f8fc" stopOpacity="0.96" />
-                <stop offset="48%" stopColor="#c7d6e6" stopOpacity="0.92" />
-                <stop offset="100%" stopColor="#728ca8" stopOpacity="0.94" />
-              </linearGradient>
-              <linearGradient id={`sv-sheer-r-${safeId}`} x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#f5f8fc" stopOpacity="0.96" />
-                <stop offset="48%" stopColor="#c0d1e2" stopOpacity="0.92" />
-                <stop offset="100%" stopColor="#6a84a1" stopOpacity="0.94" />
-              </linearGradient>
-              <linearGradient id={`sv-tail-${safeId}`} x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#bdd0e2" />
-                <stop offset="55%" stopColor="#8ca4be" />
-                <stop offset="100%" stopColor="#627b96" />
-              </linearGradient>
-              <radialGradient id={`sv-knot-${safeId}`} cx="38%" cy="32%" r="72%">
-                <stop offset="0%" stopColor="#f2f6fb" />
-                <stop offset="50%" stopColor="#9ab1c8" />
-                <stop offset="100%" stopColor="#5e7691" />
-              </radialGradient>
-              <filter id={`sv-shadow-${safeId}`} x="-25%" y="-25%" width="150%" height="160%">
-                <feGaussianBlur stdDeviation="7" />
-              </filter>
-            </defs>
+            {/* Idle state: ONE seamless continuous woven ribbon spanning 100% viewport width (0.0px color/height seam!) */}
+            {isIdle && (
+              <div className="pointer-events-none absolute inset-0">
+                <div
+                  className="absolute right-[calc(100%-2px)]"
+                  style={strapTileStyle('left')}
+                  aria-hidden="true"
+                />
+                <div
+                  className="absolute left-[calc(100%-2px)]"
+                  style={strapTileStyle('right')}
+                  aria-hidden="true"
+                />
+                {/* Soft breathing champagne-gold halo strictly behind the wax seal */}
+                <span
+                  className="glow-breathe absolute left-1/2 top-[46.3%] h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-40 sm:w-40"
+                  style={{
+                    background:
+                      'radial-gradient(closest-side, rgba(232, 215, 185, 0.55) 0%, rgba(247, 198, 199, 0.2) 55%, transparent 100%)',
+                  }}
+                  aria-hidden="true"
+                />
+                <img
+                  src="/images/opening-bow-seal.webp"
+                  alt="Blush satin ribbon bow with interlocking hearts champagne-gold wax seal"
+                  className="relative h-full w-full select-none object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                  style={{
+                    filter: 'drop-shadow(0 12px 24px rgba(142, 102, 96, 0.2))',
+                  }}
+                  draggable={false}
+                />
+              </div>
+            )}
 
-            <g
-              opacity={isIdle ? 0.24 : 0}
-              filter={`url(#sv-shadow-${safeId})`}
-              fill="#35485c"
-              style={{ transition: 'opacity 450ms ease' }}
+            {/* Animated untying layers: each side's woven strap + bow half pull outward TOGETHER as one real piece of silk */}
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{ opacity: isIdle ? 0 : 1 }}
+              aria-hidden="true"
             >
-              <ellipse cx="136" cy="112" rx="64" ry="26" transform="rotate(-14 136 112)" />
-              <ellipse cx="264" cy="114" rx="64" ry="26" transform="rotate(14 264 114)" />
-              <path d="M 192 126 C 170 164, 146 202, 124 234 L 150 236 C 170 202, 186 168, 200 132 Z" />
-              <path d="M 208 126 C 230 164, 254 202, 276 234 L 250 236 C 230 202, 214 168, 200 132 Z" />
-            </g>
-
-            <g className={isIdle ? 'ribbon-idle-tail-left' : ''}>
-              <g style={tailStyle('left')}>
-                <path
-                  d="M 195 112 C 176 144, 148 188, 114 228 L 132 222 L 140 236 C 166 196, 186 154, 202 118 Z"
-                  fill={`url(#sv-tail-${safeId})`}
-                  stroke="rgba(255,255,255,0.65)"
-                  strokeWidth="1.2"
+              {/* Left woven strap + left bow loop + sweeping left tail */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  transformOrigin: '48% 46%',
+                  ...bowHalfStyle('left'),
+                }}
+              >
+                <div
+                  className="absolute right-[calc(100%-2px)]"
+                  style={strapTileStyle('left')}
                 />
-              </g>
-            </g>
-            <g className={isIdle ? 'ribbon-idle-tail-right' : ''}>
-              <g style={tailStyle('right')}>
-                <path
-                  d="M 205 112 C 224 144, 252 188, 286 228 L 268 222 L 260 236 C 234 196, 214 154, 198 118 Z"
-                  fill={`url(#sv-tail-${safeId})`}
-                  stroke="rgba(255,255,255,0.65)"
-                  strokeWidth="1.2"
+                <img
+                  src="/images/opening-bow-left.webp"
+                  alt=""
+                  className="absolute inset-0 h-full w-full select-none object-contain"
+                  style={{
+                    filter: 'drop-shadow(0 10px 20px rgba(142, 102, 96, 0.2))',
+                  }}
+                  draggable={false}
                 />
-              </g>
-            </g>
+              </div>
 
-            <g style={loopStyle('left')}>
-              <path
-                d="M 196 104 C 164 68, 114 44, 86 68 C 66 86, 76 118, 112 122 C 146 126, 178 112, 196 107 Z"
-                fill={`url(#sv-sheer-l-${safeId})`}
-                stroke="rgba(255,255,255,0.85)"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M 182 104 C 154 88, 118 76, 102 90 C 94 98, 102 108, 122 110 C 146 112, 166 108, 182 105 Z"
-                fill="rgba(68,88,110,0.22)"
-              />
-              <path
-                d="M 182 94 C 154 68, 114 58, 94 74"
-                fill="none"
-                stroke="rgba(255,255,255,0.82)"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-              />
-            </g>
+              {/* Right woven strap + right bow loop + sweeping right tail */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  transformOrigin: '52% 46%',
+                  ...bowHalfStyle('right'),
+                }}
+              >
+                <div
+                  className="absolute left-[calc(100%-2px)]"
+                  style={strapTileStyle('right')}
+                />
+                <img
+                  src="/images/opening-bow-right.webp"
+                  alt=""
+                  className="absolute inset-0 h-full w-full select-none object-contain"
+                  style={{
+                    filter: 'drop-shadow(0 10px 20px rgba(142, 102, 96, 0.2))',
+                  }}
+                  draggable={false}
+                />
+              </div>
 
-            <g style={loopStyle('right')}>
-              <path
-                d="M 204 104 C 236 68, 286 44, 314 68 C 334 86, 324 118, 288 122 C 254 126, 222 112, 204 107 Z"
-                fill={`url(#sv-sheer-r-${safeId})`}
-                stroke="rgba(255,255,255,0.85)"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M 218 104 C 246 88, 282 76, 298 90 C 306 98, 298 108, 278 110 C 254 112, 234 108, 218 105 Z"
-                fill="rgba(68,88,110,0.22)"
-              />
-              <path
-                d="M 218 94 C 246 68, 286 58, 306 74"
-                fill="none"
-                stroke="rgba(255,255,255,0.78)"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-            </g>
+              {/* Soft champagne-gold sparkle ring glint when wax seal releases */}
+              {(isUnsealing || isUntying) && (
+                <span
+                  className="calendar-heart-glow pointer-events-none absolute left-1/2 top-[46.3%] h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#e8d7b9]"
+                  style={{
+                    boxShadow: '0 0 28px rgba(232, 215, 185, 0.85)',
+                  }}
+                />
+              )}
 
-            <g style={knotStyle()}>
-              <rect
-                x="184"
-                y="90"
-                width="32"
-                height="32"
-                rx="13"
-                fill={`url(#sv-knot-${safeId})`}
-                stroke="rgba(255,255,255,0.8)"
-                strokeWidth="1.1"
+              {/* Metallic champagne-gold wax seal lifting cleanly upward & forward */}
+              <img
+                src="/images/opening-seal.webp"
+                alt=""
+                className="absolute inset-0 h-full w-full select-none object-contain"
+                style={{
+                  transformOrigin: '50% 46.3%',
+                  ...sealStyle(),
+                }}
+                draggable={false}
               />
-              <path
-                d="M 188 100 Q 200 104, 212 100 M 188 110 Q 200 114, 212 110"
-                fill="none"
-                stroke="rgba(62,78,98,0.25)"
-                strokeWidth="1.3"
-                strokeLinecap="round"
-              />
-            </g>
-          </svg>
+            </div>
+          </button>
         </div>
-      </button>
+      </div>
 
-      {/* Clean minimalist tap prompt */}
+      {/* Minimalist tap prompt */}
       <button
         type="button"
         onClick={handleTap}
-        className={`prompt-gentle-pulse absolute bottom-[18%] left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.8rem] font-semibold uppercase tracking-[0.34em] text-[#143050] transition-all duration-500 hover:text-[#0c223c] focus:outline-none sm:text-[0.86rem] ${
-          isIdle ? 'cursor-pointer opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
-        }`}
-        style={{ fontFamily: 'var(--font-display)', textShadow: '0 1px 12px rgba(255,255,255,0.58)' }}
+        className={`prompt-gentle-pulse absolute bottom-[10%] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#e8d7b9]/85 bg-[#f5f0e6]/82 px-6 py-2 text-[0.74rem] font-semibold uppercase tracking-[0.3em] text-[#5a423a] shadow-[0_6px_18px_rgba(142,102,96,0.12)] backdrop-blur-sm transition-all duration-500 hover:bg-[#f5f0e6] focus:outline-none sm:bottom-[12%] sm:text-[0.8rem] ${isIdle ? 'cursor-pointer opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
+          }`}
+        style={{ fontFamily: 'var(--font-display)' }}
       >
         {promptText}
       </button>

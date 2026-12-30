@@ -13,17 +13,17 @@ const TABS = [
  * Refined bespoke vector crest sitting at the top center of each royal scroll.
  */
 function ScrollCrest({ id, isFeatured }) {
-  const stroke = isFeatured ? '#122c4a' : '#2a4a6e';
-  const accent = isFeatured ? '#4e6f93' : '#7a96b4';
+  const stroke = isFeatured ? '#a86c6e' : '#70564e';
+  const accent = isFeatured ? '#c58a8a' : '#d9c9b6';
 
   if (id === 'haldi') {
     return (
       <svg viewBox="0 0 64 64" className="h-14 w-14" fill="none" aria-hidden="true">
         {/* Soft sunlit lotus bloom */}
-        <path d="M32 10 L32 16 M18 16 L22 20 M46 16 L42 20 M12 30 L17 30 M52 30 L47 30" stroke={accent} strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
-        <path d="M32 22 C26 28, 25 38, 32 45 C39 38, 38 28, 32 22 Z" fill="rgba(139,163,189,0.28)" stroke={stroke} strokeWidth="1.4" />
-        <path d="M32 45 C22 43, 17 35, 19 26 C26 29, 29 36, 32 45 Z" fill="rgba(182,202,222,0.28)" stroke={stroke} strokeWidth="1.3" />
-        <path d="M32 45 C42 43, 47 35, 45 26 C38 29, 35 36, 32 45 Z" fill="rgba(182,202,222,0.28)" stroke={stroke} strokeWidth="1.3" />
+        <path d="M32 10 L32 16 M18 16 L22 20 M46 16 L42 20 M12 30 L17 30 M52 30 L47 30" stroke={accent} strokeWidth="1.4" strokeLinecap="round" opacity="0.8" />
+        <path d="M32 22 C26 28, 25 38, 32 45 C39 38, 38 28, 32 22 Z" fill="rgba(247,198,199,0.34)" stroke={stroke} strokeWidth="1.4" />
+        <path d="M32 45 C22 43, 17 35, 19 26 C26 29, 29 36, 32 45 Z" fill="rgba(232,215,185,0.32)" stroke={stroke} strokeWidth="1.3" />
+        <path d="M32 45 C42 43, 47 35, 45 26 C38 29, 35 36, 32 45 Z" fill="rgba(232,215,185,0.32)" stroke={stroke} strokeWidth="1.3" />
         <path d="M18 46 Q32 52, 46 46" stroke={accent} strokeWidth="1.4" strokeLinecap="round" />
       </svg>
     );
@@ -35,10 +35,10 @@ function ScrollCrest({ id, isFeatured }) {
         {/* Crescent starlight & musical notes */}
         <path d="M24 44 V21 L44 16 V39" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M24 27 L44 22" stroke={accent} strokeWidth="1.3" />
-        <circle cx="19.5" cy="44" r="5" fill="rgba(139,163,189,0.28)" stroke={stroke} strokeWidth="1.5" />
-        <circle cx="39.5" cy="39" r="5" fill="rgba(139,163,189,0.28)" stroke={stroke} strokeWidth="1.5" />
+        <circle cx="19.5" cy="44" r="5" fill="rgba(247,198,199,0.34)" stroke={stroke} strokeWidth="1.5" />
+        <circle cx="39.5" cy="39" r="5" fill="rgba(247,198,199,0.34)" stroke={stroke} strokeWidth="1.5" />
         <path d="M48 10 L49.4 13.6 L53 15 L49.4 16.4 L48 20 L46.6 16.4 L43 15 L46.6 13.6 Z" fill={accent} />
-        <path d="M14 14 L15 16.5 L17.5 17.5 L15 18.5 L14 21 L13 18.5 L10.5 17.5 L13 16.5 Z" fill={accent} opacity="0.7" />
+        <path d="M14 14 L15 16.5 L17.5 17.5 L15 18.5 L14 21 L13 18.5 L10.5 17.5 L13 16.5 Z" fill={accent} opacity="0.75" />
       </svg>
     );
   }
@@ -50,11 +50,11 @@ function ScrollCrest({ id, isFeatured }) {
         <path d="M14 52 H50" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" />
         <path d="M18 52 V30 M46 52 V30 M24 52 V32 M40 52 V32" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
         <path d="M14 30 H50" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M18 30 C18 20, 26 16, 32 10 C38 16, 46 20, 46 30 Z" fill="rgba(139,163,189,0.24)" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M18 30 C18 20, 26 16, 32 10 C38 16, 46 20, 46 30 Z" fill="rgba(247,198,199,0.3)" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
         <path d="M24 34 C28 28, 36 28, 40 34" stroke={accent} strokeWidth="1.3" strokeLinecap="round" />
         <circle cx="32" cy="8" r="2" fill={stroke} />
         {/* Delicate kalash / flame inside arch */}
-        <path d="M32 39 C30 41, 30 45, 32 47 C34 45, 34 41, 32 39 Z" fill={accent} opacity="0.85" />
+        <path d="M32 39 C30 41, 30 45, 32 47 C34 45, 34 41, 32 39 Z" fill={accent} opacity="0.9" />
       </svg>
     );
   }
@@ -62,9 +62,9 @@ function ScrollCrest({ id, isFeatured }) {
   return (
     <svg viewBox="0 0 64 64" className="h-14 w-14" fill="none" aria-hidden="true">
       {/* Minimal clinking coupe glasses & shimmer */}
-      <path d="M17 20 H30 L27.5 31 C26.6 34.5, 20.4 34.5, 19.5 31 Z" fill="rgba(139,163,189,0.22)" stroke={stroke} strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M17 20 H30 L27.5 31 C26.6 34.5, 20.4 34.5, 19.5 31 Z" fill="rgba(247,198,199,0.28)" stroke={stroke} strokeWidth="1.4" strokeLinejoin="round" />
       <path d="M23.5 33.5 V48 M18.5 48 H28.5" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M34 20 H47 L44.5 31 C43.6 34.5, 37.4 34.5, 36.5 31 Z" fill="rgba(139,163,189,0.22)" stroke={stroke} strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M34 20 H47 L44.5 31 C43.6 34.5, 37.4 34.5, 36.5 31 Z" fill="rgba(247,198,199,0.28)" stroke={stroke} strokeWidth="1.4" strokeLinejoin="round" />
       <path d="M40.5 33.5 V48 M35.5 48 H45.5" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
       <path d="M32 9 L33.2 12.2 L36.5 13.5 L33.2 14.8 L32 18 L30.8 14.8 L27.5 13.5 L30.8 12.2 Z" fill={accent} />
     </svg>
@@ -99,28 +99,28 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
       >
         {/* Left spherical finial */}
         <span
-          className="h-4 w-4 shrink-0 rounded-full shadow-[0_3px_8px_rgba(24,44,68,0.28)]"
+          className="h-4 w-4 shrink-0 rounded-full shadow-[0_3px_8px_rgba(142,102,96,0.28)]"
           style={{
             background:
-              'radial-gradient(circle at 35% 30%, #f3f6fa 0%, #9db4cc 52%, #55708d 100%)',
+              'radial-gradient(circle at 35% 30%, #fcf9f4 0%, #e8d7b9 52%, #c9b193 100%)',
           }}
           aria-hidden="true"
         />
-        {/* Cylindrical rod */}
+        {/* Cylindrical brushed champagne-gold rod */}
         <div
-          className="h-2.5 flex-1 shadow-[0_6px_14px_rgba(22,42,66,0.22)]"
+          className="h-2.5 flex-1 shadow-[0_6px_14px_rgba(142,102,96,0.22)]"
           style={{
             background:
-              'linear-gradient(180deg, #e7eef5 0%, #a8bdd3 36%, #6682a0 76%, #415c7a 100%)',
+              'linear-gradient(180deg, #f5f0e6 0%, #e8d7b9 38%, #e2ceb0 78%, #b89f82 100%)',
           }}
           aria-hidden="true"
         />
         {/* Right spherical finial */}
         <span
-          className="h-4 w-4 shrink-0 rounded-full shadow-[0_3px_8px_rgba(24,44,68,0.28)]"
+          className="h-4 w-4 shrink-0 rounded-full shadow-[0_3px_8px_rgba(142,102,96,0.28)]"
           style={{
             background:
-              'radial-gradient(circle at 35% 30%, #f3f6fa 0%, #9db4cc 52%, #55708d 100%)',
+              'radial-gradient(circle at 35% 30%, #fcf9f4 0%, #e8d7b9 52%, #c9b193 100%)',
           }}
           aria-hidden="true"
         />
@@ -135,8 +135,8 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
           opacity: isVisible ? 1 : 0.15,
           transition: `clip-path 1950ms cubic-bezier(0.25, 0.08, 0.25, 1) ${delayMs + 200}ms, -webkit-clip-path 1950ms cubic-bezier(0.25, 0.08, 0.25, 1) ${delayMs + 200}ms, opacity 700ms ease ${delayMs + 160}ms`,
           filter: isFeatured
-            ? 'drop-shadow(0 24px 36px rgba(18, 42, 68, 0.24))'
-            : 'drop-shadow(0 18px 28px rgba(28, 50, 76, 0.16))',
+            ? 'drop-shadow(0 24px 36px rgba(142, 102, 96, 0.22))'
+            : 'drop-shadow(0 18px 28px rgba(142, 102, 96, 0.15))',
         }}
       >
         <div
@@ -144,8 +144,8 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
           style={{
             clipPath: 'polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%)',
             background: isFeatured
-              ? 'linear-gradient(180deg, #dde7f1 0%, #fdfbf8 16%, #f4efe6 68%, #e2ebf4 100%)'
-              : 'linear-gradient(180deg, #e8eff6 0%, #fffdfa 14%, #f7f3ec 70%, #e7eef5 100%)',
+              ? 'linear-gradient(180deg, #f7d9d8 0%, #fcf9f4 16%, #f9f2ec 68%, #f7d4d5 100%)'
+              : 'linear-gradient(180deg, #f7e6e2 0%, #fcf9f4 14%, #f5f0e6 70%, #f7dcda 100%)',
           }}
         >
           {/* Soft shadow directly under the top scroll rod */}
@@ -153,18 +153,18 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
             className="pointer-events-none absolute inset-x-0 top-0 h-6"
             style={{
               background:
-                'linear-gradient(180deg, rgba(32, 54, 78, 0.18) 0%, rgba(32, 54, 78, 0) 100%)',
+                'linear-gradient(180deg, rgba(122, 82, 76, 0.16) 0%, rgba(122, 82, 76, 0) 100%)',
             }}
             aria-hidden="true"
           />
 
-          {/* Subtle vertical dashed tailoring stitching along left & right edges */}
+          {/* Subtle vertical dashed gold tailoring stitching along left & right edges */}
           <span
-            className="pointer-events-none absolute bottom-[16%] left-3.5 top-3 w-0 border-l border-dashed border-[#7d98b5]/55"
+            className="pointer-events-none absolute bottom-[16%] left-3.5 top-3 w-0 border-l border-dashed border-[#d9c9b6]/55"
             aria-hidden="true"
           />
           <span
-            className="pointer-events-none absolute bottom-[16%] right-3.5 top-3 w-0 border-l border-dashed border-[#7d98b5]/55"
+            className="pointer-events-none absolute bottom-[16%] right-3.5 top-3 w-0 border-l border-dashed border-[#d9c9b6]/55"
             aria-hidden="true"
           />
 
@@ -175,7 +175,7 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
 
             {/* Event title in Alex Brush cursive (single balanced line) */}
             <h3
-              className="mt-3 whitespace-nowrap text-[clamp(2.2rem,7.8vw,2.9rem)] font-normal leading-[1.12] text-[#122c4a]"
+              className="mt-3 whitespace-nowrap text-[clamp(2.2rem,7.8vw,2.9rem)] font-normal leading-[1.12] text-[#a86c6e]"
               style={{ fontFamily: 'var(--font-script)' }}
             >
               {event.title}
@@ -183,7 +183,7 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
 
             {/* Prominent readable date & time */}
             <p
-              className="mt-2.5 text-[clamp(0.84rem,2.9vw,0.96rem)] font-semibold uppercase tracking-[0.18em] text-[#1c3959]"
+              className="mt-2.5 text-[clamp(0.84rem,2.9vw,0.96rem)] font-semibold uppercase tracking-[0.18em] text-[#70564e]"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               {event.date} &middot; {event.time}
@@ -191,12 +191,12 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
 
             {/* Subtle thin divider */}
             <span
-              className="my-4 h-[1px] w-14 bg-gradient-to-r from-transparent via-[#6f8ba8]/60 to-transparent"
+              className="my-4 h-[1px] w-14 bg-gradient-to-r from-transparent via-[#e2ceb0]/65 to-transparent"
               aria-hidden="true"
             />
 
             {/* Warm description */}
-            <p className="max-w-[20rem] text-balance text-[clamp(1.18rem,4.2vw,1.3rem)] italic font-semibold leading-[1.54] text-[#102946]">
+            <p className="max-w-[20rem] text-balance text-[clamp(1.18rem,4.2vw,1.3rem)] italic font-semibold leading-[1.54] text-[#70564e]">
               {event.description}
             </p>
           </div>
@@ -206,7 +206,7 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
             href={calendarUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-block border-b border-[#1d3a5c]/55 pb-0.5 text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-[#143050] transition hover:border-[#0c223c] hover:text-[#0c223c]"
+            className="mt-5 inline-block border-b border-[#c58a8a]/65 pb-0.5 text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-[#5a423a] transition hover:border-[#5a423a] hover:text-[#5a423a]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Add to Calendar
@@ -214,7 +214,7 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
         </div>
       </div>
 
-      {/* ─── HANGING SILKY DUSTY-BLUE TASSEL AT BOTTOM POINT ─── */}
+      {/* ─── HANGING SILKY BLUSH-ROSE & GOLD TASSEL AT BOTTOM POINT ─── */}
       <div
         className="relative z-20 -mt-1 flex flex-col items-center"
         style={{
@@ -224,12 +224,12 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
         }}
         aria-hidden="true"
       >
-        <svg viewBox="0 0 28 46" className="h-11 w-7 drop-shadow-[0_4px_6px_rgba(24,44,68,0.22)]">
+        <svg viewBox="0 0 28 46" className="h-11 w-7 drop-shadow-[0_4px_6px_rgba(142,102,96,0.22)]">
           {/* Hanging cord */}
-          <line x1="14" y1="0" x2="14" y2="12" stroke="#4f6d8c" strokeWidth="1.8" />
+          <line x1="14" y1="0" x2="14" y2="12" stroke="#c58a8a" strokeWidth="1.8" />
           {/* Knot collar */}
-          <ellipse cx="14" cy="14" rx="4.2" ry="3.2" fill="#3a5675" />
-          <rect x="10.5" y="16" width="7" height="3.2" rx="1.4" fill="#a8bfd6" />
+          <ellipse cx="14" cy="14" rx="4.2" ry="3.2" fill="#c58a8a" />
+          <rect x="10.5" y="16" width="7" height="3.2" rx="1.4" fill="#e8d7b9" />
           {/* Silky fringe strands */}
           <path
             d="M11 19 L5.5 42 L9 44 L14 42 L19 44 L22.5 42 L17 19 Z"
@@ -237,9 +237,9 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
           />
           <defs>
             <linearGradient id={`tassel-grad-${safeId}`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#9eb6cf" />
-              <stop offset="50%" stopColor="#5c7897" />
-              <stop offset="100%" stopColor="#354f6c" />
+              <stop offset="0%" stopColor="#f7c6c7" />
+              <stop offset="50%" stopColor="#d99e9e" />
+              <stop offset="100%" stopColor="#b07476" />
             </linearGradient>
           </defs>
           <path
@@ -282,14 +282,14 @@ export function EventsTimeline() {
         }`}
       >
         <p
-          className="text-[clamp(0.88rem,2.7vw,1.06rem)] font-semibold uppercase tracking-[0.32em] text-[#163354]"
+          className="text-[clamp(0.88rem,2.7vw,1.06rem)] font-semibold uppercase tracking-[0.32em] text-[#70564e]"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           {celebrations.eyebrow}
         </p>
 
         <h2
-          className="mt-2.5 text-[clamp(3.15rem,11.5vw,4.7rem)] font-normal leading-[1.06] text-[#122c4a]"
+          className="mt-2.5 text-[clamp(3.15rem,11.5vw,4.7rem)] font-normal leading-[1.06] text-[#a86c6e]"
           style={{ fontFamily: 'var(--font-script)' }}
         >
           {celebrations.title}
@@ -297,7 +297,7 @@ export function EventsTimeline() {
 
         {/* Interactive Day Filter Switcher — strictly single-line even on narrow phones */}
         <div
-          className="mt-8 inline-flex max-w-full flex-nowrap items-center gap-1 rounded-full bg-white/62 p-1 shadow-[0_8px_24px_rgba(24,44,68,0.1)] backdrop-blur-md sm:p-1.5"
+          className="mt-8 inline-flex max-w-full flex-nowrap items-center gap-1 rounded-full bg-[#fcf9f4]/72 p-1 shadow-[0_8px_24px_rgba(142,102,96,0.1)] backdrop-blur-md sm:p-1.5"
           role="tablist"
           aria-label="Filter celebrations by day"
         >
@@ -312,8 +312,8 @@ export function EventsTimeline() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`cursor-pointer whitespace-nowrap rounded-full px-3.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.1em] transition-all duration-300 focus:outline-none sm:px-6 sm:text-[0.84rem] sm:tracking-[0.16em] ${
                   isActive
-                    ? 'bg-[#2c4a6b] text-[#faf7f2] shadow-[0_6px_18px_rgba(24,44,68,0.28)]'
-                    : 'text-[#1c3959] hover:text-[#0c223c]'
+                    ? 'blessing-gold-cta text-[#f5f0e6]'
+                    : 'text-[#5a423a] hover:text-[#5a423a]'
                 }`}
                 style={{ fontFamily: 'var(--font-display)' }}
               >
