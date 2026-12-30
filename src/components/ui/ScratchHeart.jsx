@@ -435,7 +435,7 @@ export function ScratchHeart({ dayMonth, year, onRevealedChange }) {
         }
       }
 
-      if (clearedCountRef.current / totalCellsRef.current >= 0.9) {
+      if (clearedCountRef.current / totalCellsRef.current >= 0.98) {
         isRevealedRef.current = true;
         setIsRevealed(true);
         setBurstKey((prev) => prev + 1);

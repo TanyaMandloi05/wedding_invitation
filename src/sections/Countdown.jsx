@@ -119,7 +119,7 @@ export function Countdown() {
               >
                 {unit.value}
               </span>
-              <span className="mt-3 text-[clamp(0.78rem,2.7vw,0.98rem)] italic font-medium tracking-[0.12em] text-[#1d3a5c]">
+              <span className="mt-3 text-[clamp(0.95rem,3.3vw,1.1rem)] italic font-semibold tracking-[0.08em] text-[#102946]">
                 {unit.label}
               </span>
             </div>
@@ -136,7 +136,7 @@ export function Countdown() {
         style={{ transitionDelay: '220ms' }}
       >
         <span className="h-1 w-1 rounded-full bg-[#7c97b3]/70" aria-hidden="true" />
-        <p className="max-w-[26rem] text-[clamp(1.08rem,3.6vw,1.26rem)] italic font-medium leading-relaxed text-[#1d3a5c]">
+        <p className="max-w-[28rem] text-balance text-[clamp(1.22rem,4.5vw,1.4rem)] italic font-semibold leading-[1.58] text-[#102946]">
           {time.isComplete ? countdown.completedMessage : countdown.message}
         </p>
       </div>

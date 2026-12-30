@@ -5,14 +5,23 @@ import { AtmosphericCanvas } from './components/ui/AtmosphericCanvas.jsx';
 import { FloatingPetals } from './components/ui/FloatingPetals.jsx';
 import { MusicToggle } from './components/ui/MusicToggle.jsx';
 import { WeddingIntro } from './sections/WeddingIntro.jsx';
+import { CordialInvite } from './sections/CordialInvite.jsx';
 import { DateReveal } from './sections/DateReveal.jsx';
 import { Countdown } from './sections/Countdown.jsx';
 import { EventsTimeline } from './sections/EventsTimeline.jsx';
 import { VenueSection } from './sections/VenueSection.jsx';
 import { BlessingsSection } from './sections/BlessingsSection.jsx';
+import { PrivateBlessings } from './sections/PrivateBlessings.jsx';
 import { Footer } from './sections/Footer.jsx';
 
+function isPrivateBlessingsRoute() {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  return path === '/couple-blessings';
+}
+
 function App() {
+  const isPrivateRoute = isPrivateBlessingsRoute();
   const [isVeilOpen, setIsVeilOpen] = useState(false);
   const [introVisible, setIntroVisible] = useState(false);
   const [sessionKey, setSessionKey] = useState(0);
@@ -30,14 +39,18 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
-  // Gently prevent scrolling while the opening silk veil is closed
+  // Gently prevent scrolling while the opening silk veil is closed (main site only)
   useEffect(() => {
+    if (isPrivateRoute) {
+      document.body.style.overflow = '';
+      return;
+    }
     const previous = document.body.style.overflow;
     document.body.style.overflow = isVeilOpen ? '' : 'hidden';
     return () => {
       document.body.style.overflow = previous;
     };
-  }, [isVeilOpen]);
+  }, [isVeilOpen, isPrivateRoute]);
 
   // Clean up any active volume fade timer on unmount
   useEffect(() => {
@@ -128,9 +141,20 @@ function App() {
   }, [pauseMusic]);
 
   const handleContinue = useCallback(() => {
-    const nextSection = document.getElementById('date-reveal');
+    const nextSection = document.getElementById('invitation');
     nextSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
+
+  // Separate private blessings route accessible only with the couple's passcode
+  if (isPrivateRoute) {
+    return (
+      <main className="editorial-canvas relative min-h-[100dvh] w-full overflow-x-clip">
+        <AtmosphericCanvas />
+        <FloatingPetals />
+        <PrivateBlessings />
+      </main>
+    );
+  }
 
   return (
     <main className="editorial-canvas relative min-h-[100dvh] w-full overflow-x-clip">
@@ -173,14 +197,17 @@ function App() {
         onContinue={handleContinue}
       />
 
+      {/* Intimate transitional invitation note leading into the date reveal */}
+      <CordialInvite />
+
       {/* Section 2: Seamless interactive silver-blue glitter Date Reveal (resets fresh on replay) */}
       <DateReveal key={`date-${sessionKey}`} resetKey={sessionKey} />
 
       {/* Section 3: Live wedding countdown to 2 March 2027 */}
       <Countdown />
 
-      {/* Section 4: Borderless Wedding Celebrations Timeline */}
-      <EventsTimeline />
+      {/* Section 4: Borderless Wedding Celebrations Timeline (resets scroll unfurl on replay) */}
+      <EventsTimeline key={`events-${sessionKey}`} />
 
       {/* Section 5: Venue & Location with Google Maps */}
       <VenueSection />

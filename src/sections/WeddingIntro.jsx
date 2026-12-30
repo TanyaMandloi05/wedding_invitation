@@ -106,7 +106,7 @@ export function WeddingIntro({ isRevealed, onReplay, onContinue }) {
           >
             {intro.groom.name}
           </h1>
-          <p className="mt-3 max-w-[30rem] text-[clamp(1.08rem,3.6vw,1.38rem)] italic font-medium leading-[1.45] tracking-[0.02em] text-[#1d3a5c]">
+          <p className="mt-3.5 max-w-[32rem] text-balance text-[clamp(1.24rem,4.6vw,1.48rem)] italic font-semibold leading-[1.42] tracking-[0.01em] text-[#102946]">
             {intro.groom.relation}
           </p>
         </div>
@@ -138,7 +138,7 @@ export function WeddingIntro({ isRevealed, onReplay, onContinue }) {
           >
             {intro.bride.name}
           </h2>
-          <p className="mt-3 max-w-[30rem] text-[clamp(1.08rem,3.6vw,1.38rem)] italic font-medium leading-[1.45] tracking-[0.02em] text-[#1d3a5c]">
+          <p className="mt-3.5 max-w-[32rem] text-balance text-[clamp(1.24rem,4.6vw,1.48rem)] italic font-semibold leading-[1.42] tracking-[0.01em] text-[#102946]">
             {intro.bride.relation}
           </p>
         </div>

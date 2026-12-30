@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { weddingData } from '../data/wedding.js';
 import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import {
@@ -6,6 +6,7 @@ import {
   getGoogleCalendarUrl,
 } from '../utils/calendar.js';
 import { ScratchHeart } from '../components/ui/ScratchHeart.jsx';
+import { SaveTheDateCalendar } from '../components/ui/SaveTheDateCalendar.jsx';
 import { DelicateFloralSprig } from '../components/ui/BotanicalArtwork.jsx';
 
 /**
@@ -22,6 +23,7 @@ export function DateReveal({ resetKey = 0 }) {
   const [resetTrigger, setResetTrigger] = useState(0);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [icsDownloaded, setIcsDownloaded] = useState(false);
+  const revealedBlockRef = useRef(null);
 
   const { dateReveal, calendarEvent } = weddingData;
   const googleCalendarUrl = useMemo(
@@ -31,7 +33,12 @@ export function DateReveal({ resetKey = 0 }) {
 
   const handleRevealedChange = useCallback((state) => {
     setRevealed(state);
-    if (!state) {
+    if (state) {
+      // Gently bring the unfurling March 2027 calendar into clear view
+      window.setTimeout(() => {
+        revealedBlockRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 260);
+    } else {
       setCalendarOpen(false);
       setIcsDownloaded(false);
     }
@@ -77,7 +84,7 @@ export function DateReveal({ resetKey = 0 }) {
           headVisible ? 'reveal-visible' : ''
         }`}
       >
-        <p className="text-[clamp(1.1rem,3.6vw,1.32rem)] italic font-medium tracking-[0.03em] text-[#1d3a5c]">
+        <p className="text-[clamp(1.24rem,4.6vw,1.44rem)] italic font-semibold tracking-[0.02em] text-[#102946]">
           {dateReveal.eyebrow}
         </p>
 
@@ -96,7 +103,7 @@ export function DateReveal({ resetKey = 0 }) {
         </p>
       </div>
 
-      {/* Refined realistic silver-blue glitter heart */}
+      {/* Scratch heart seamlessly replaced in-place by the March 2027 scroll calendar once revealed */}
       <div
         ref={heartRef}
         className={`reveal-item relative z-10 mt-10 w-full sm:mt-12 ${
@@ -104,29 +111,32 @@ export function DateReveal({ resetKey = 0 }) {
         }`}
         style={{ transitionDelay: '160ms' }}
       >
-        <ScratchHeart
-          key={`${resetKey}-${resetTrigger}`}
-          dayMonth="2 MARCH"
-          year="2027"
-          onRevealedChange={handleRevealedChange}
-        />
+        {!revealed ? (
+          <ScratchHeart
+            key={`${resetKey}-${resetTrigger}`}
+            dayMonth="2 MARCH"
+            year="2027"
+            onRevealedChange={handleRevealedChange}
+          />
+        ) : (
+          <div ref={revealedBlockRef} className="date-bloom flex w-full flex-col items-center">
+            <SaveTheDateCalendar
+              key={`cal-${resetKey}-${resetTrigger}`}
+              locationLabel="Bhopal"
+            />
+          </div>
+        )}
       </div>
 
       {/* Minimalist interaction cue -> post-reveal keepsake + Save the Date */}
-      <div className="relative z-10 mt-10 flex min-h-[7rem] flex-col items-center justify-start gap-3">
+      <div className="relative z-10 mt-7 flex min-h-[6rem] flex-col items-center justify-start gap-3">
         {!revealed ? (
-          <p className="max-w-[20rem] text-[clamp(1.04rem,3.5vw,1.2rem)] italic font-medium text-[#1d3a5c]">
+          <p className="max-w-[22rem] text-balance text-[clamp(1.18rem,4.2vw,1.34rem)] italic font-semibold text-[#102946]">
             {dateReveal.hint}
           </p>
         ) : (
-          <div className="date-bloom flex flex-col items-center gap-3">
-            <p
-              className="text-[clamp(1.55rem,5.6vw,2.2rem)] font-semibold uppercase tracking-[0.18em] text-[#122c4a]"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              {dateReveal.weddingDate}
-            </p>
-            <p className="max-w-[22rem] text-[clamp(1.06rem,3.6vw,1.22rem)] italic font-medium text-[#1d3a5c]">
+          <div className="date-bloom flex w-full flex-col items-center gap-3">
+            <p className="max-w-[24rem] text-balance text-[clamp(1.18rem,4.2vw,1.34rem)] italic font-semibold text-[#102946]">
               {dateReveal.revealedMessage}
             </p>
 

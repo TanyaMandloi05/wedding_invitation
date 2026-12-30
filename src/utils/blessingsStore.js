@@ -1,22 +1,36 @@
 /**
- * Pluggable blessings persistence & approval-moderation service.
+ * Blessings persistence service with server-verified private read access.
  *
- * Every submitted blessing has a moderation status:
- *   - 'pending'  : Saved safely for the couple; NOT visible on public wall.
- *   - 'approved' : Visible publicly to all guests on the Blessings Wall.
- *   - 'hidden'   : Archived/hidden from public wall; kept for the couple.
- *
- * Persistence modes:
- *   - Default (local mode): Saved persistently in localStorage (survives page
- *     reloads on the current browser — ideal for local preview/testing).
- *   - Cloud mode: Set VITE_BLESSINGS_API_URL in .env to a Google Apps Script
- *     Web App URL or backend endpoint supporting:
- *       GET  ?scope=public|all
- *       POST { action: 'create'|'update'|'delete', ... }
+ * Security model:
+ *   - Public site (/): Guests can ONLY submit new blessings (write-only).
+ *     Submitted blessings are NEVER fetched or rendered on the main site.
+ *   - Private page (/couple-blessings): Requests require the couple's passcode.
+ *     When VITE_BLESSINGS_API_URL is configured (recommended for production),
+ *     the backend verifies the passcode BEFORE returning or deleting any data,
+ *     so unauthorized users never receive submitted blessings over the network.
  */
 
 const STORAGE_KEY = 'aalind_roshni_blessings_v2';
 const REMOTE_URL = import.meta.env.VITE_BLESSINGS_API_URL?.trim() || '';
+const LOCAL_PASSCODE_HASH =
+  '96ff78572aa1e298d0d256f09fcea91c73eea4f7b685db4c7a8bf206e09d20ad';
+
+async function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+async function verifyLocalPasscode(code) {
+  const normalized = code.trim().toUpperCase();
+  if (window.crypto?.subtle) {
+    const hash = await sha256Hex(normalized);
+    return hash === LOCAL_PASSCODE_HASH;
+  }
+  return false;
+}
 
 function readLocalBlessings() {
   try {
@@ -42,48 +56,9 @@ export function isCloudSyncEnabled() {
 }
 
 /**
- * Loads blessings.
- *   scope = 'public' -> returns ONLY status === 'approved'
- *   scope = 'all'    -> returns ALL submissions (for couple's review)
+ * Guest write-only submission from the main wedding invitation page.
  */
-export async function loadBlessings(scope = 'public') {
-  let list = [];
-
-  if (REMOTE_URL) {
-    try {
-      const separator = REMOTE_URL.includes('?') ? '&' : '?';
-      const response = await fetch(`${REMOTE_URL}${separator}scope=${scope}`, {
-        method: 'GET',
-      });
-      if (response.ok) {
-        const data = await response.json();
-        const remoteList = Array.isArray(data) ? data : data?.blessings;
-        if (Array.isArray(remoteList)) {
-          list = remoteList;
-          if (scope === 'all') {
-            writeLocalBlessings(remoteList);
-          }
-          return scope === 'public'
-            ? list.filter((item) => item.status === 'approved')
-            : list;
-        }
-      }
-    } catch {
-      // Fall back cleanly to local cache if network fails
-    }
-  }
-
-  list = readLocalBlessings();
-  return scope === 'public'
-    ? list.filter((item) => item.status === 'approved')
-    : list;
-}
-
-/**
- * Submits a new guest blessing. Always defaults to status = 'pending' so only
- * approved wishes appear publicly on the Blessings Wall.
- */
-export async function addBlessing({ name, relation, message }) {
+export async function addBlessing({ name, relation, message, hearts = 0 }) {
   const newEntry = {
     id:
       typeof crypto !== 'undefined' && crypto.randomUUID
@@ -92,7 +67,8 @@ export async function addBlessing({ name, relation, message }) {
     name: name.trim(),
     relation: relation.trim(),
     message: message.trim(),
-    status: 'pending',
+    hearts: Math.max(0, Number(hearts) || 0),
+    favorite: false,
     createdAt: new Date().toISOString(),
   };
 
@@ -103,51 +79,88 @@ export async function addBlessing({ name, relation, message }) {
       body: JSON.stringify({ action: 'create', blessing: newEntry }),
     });
     if (!response.ok) {
-      throw new Error('Could not save your blessing right now. Please try again.');
+      throw new Error('Could not send your blessing right now. Please try again.');
     }
+    return newEntry;
   }
 
+  // Local preview mode fallback
   const current = readLocalBlessings();
-  const updated = [newEntry, ...current];
-  writeLocalBlessings(updated);
-  return { entry: newEntry, all: updated };
+  writeLocalBlessings([newEntry, ...current]);
+  return newEntry;
 }
 
 /**
- * Updates moderation status ('approved' | 'hidden' | 'pending').
+ * Private couple-only read. Passcode is verified server-side when cloud sync
+ * is enabled (VITE_BLESSINGS_API_URL).
  */
-export async function updateBlessingStatus(id, status) {
+export async function fetchPrivateBlessings(passcode) {
+  const code = passcode.trim();
+  if (!code) {
+    throw new Error('Please enter the private passcode.');
+  }
+
+  if (REMOTE_URL) {
+    const separator = REMOTE_URL.includes('?') ? '&' : '?';
+    const response = await fetch(
+      `${REMOTE_URL}${separator}action=list&passcode=${encodeURIComponent(code)}`,
+      { method: 'GET' }
+    );
+    const data = await response.json().catch(() => null);
+    if (!response.ok || data?.ok === false) {
+      throw new Error(data?.error || 'Incorrect passcode. Access denied.');
+    }
+    const list = Array.isArray(data) ? data : data?.blessings || [];
+    return list;
+  }
+
+  // Frontend-only passcode verification (case-insensitive)
+  const valid = await verifyLocalPasscode(code);
+  if (!valid) {
+    throw new Error('Incorrect passcode. Access denied.');
+  }
+  return readLocalBlessings();
+}
+
+/**
+ * Toggle favorite/pin state for a blessing inside the private wall.
+ */
+export async function toggleBlessingFavorite(id, favorite, passcode) {
   if (REMOTE_URL) {
     const response = await fetch(REMOTE_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'update', id, status }),
+      body: JSON.stringify({ action: 'favorite', id, favorite, passcode }),
     });
-    if (!response.ok) {
-      throw new Error('Could not update blessing status. Please try again.');
+    const data = await response.json().catch(() => null);
+    if (!response.ok || data?.ok === false) {
+      throw new Error(data?.error || 'Could not update favorite status.');
     }
+    return data?.blessings || null;
   }
 
   const updated = readLocalBlessings().map((item) =>
-    item.id === id ? { ...item, status } : item
+    item.id === id ? { ...item, favorite } : item
   );
   writeLocalBlessings(updated);
   return updated;
 }
 
 /**
- * Removes a blessing entry permanently.
+ * Delete a blessing inside the private wall (server-verified in cloud mode).
  */
-export async function deleteBlessing(id) {
+export async function deletePrivateBlessing(id, passcode) {
   if (REMOTE_URL) {
     const response = await fetch(REMOTE_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'delete', id }),
+      body: JSON.stringify({ action: 'delete', id, passcode }),
     });
-    if (!response.ok) {
-      throw new Error('Could not delete blessing. Please try again.');
+    const data = await response.json().catch(() => null);
+    if (!response.ok || data?.ok === false) {
+      throw new Error(data?.error || 'Could not delete this blessing.');
     }
+    return data?.blessings || null;
   }
 
   const updated = readLocalBlessings().filter((item) => item.id !== id);
@@ -156,14 +169,23 @@ export async function deleteBlessing(id) {
 }
 
 /**
- * Exports all submitted blessings as a clean CSV file for the couple to keep.
+ * Exports all blessings to a clean CSV keepsake file for the couple.
  */
 export function exportBlessingsCsv(items) {
   const escape = (val = '') => `"${String(val).replace(/"/g, '""')}"`;
   const rows = [
-    ['Name', 'Relation', 'Status', 'Message', 'Submitted At'].map(escape).join(','),
+    ['Name', 'Relationship', 'Hearts Collected', 'Favorite', 'Message', 'Submitted At']
+      .map(escape)
+      .join(','),
     ...items.map((item) =>
-      [item.name, item.relation, item.status, item.message, item.createdAt]
+      [
+        item.name,
+        item.relation,
+        Number(item.hearts) || 0,
+        item.favorite ? 'Yes' : 'No',
+        item.message,
+        item.createdAt,
+      ]
         .map(escape)
         .join(',')
     ),

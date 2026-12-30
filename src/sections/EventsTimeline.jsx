@@ -81,12 +81,12 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
   const [ref, isVisible] = useScrollReveal({ threshold: 0.16, rootMargin: '0px 0px -60px 0px' });
   const isFeatured = Boolean(event.featured);
   const calendarUrl = getTimedEventCalendarUrl(event, venueAddress);
-  const delayMs = Math.min(index * 420, 1260);
+  const delayMs = Math.min(index * 320, 960);
 
   return (
     <article
       ref={ref}
-      className="relative mx-auto flex w-full max-w-[23.5rem] flex-col items-center sm:max-w-[25rem]"
+      className="relative mx-auto flex h-full w-full max-w-[23.5rem] flex-col items-center sm:max-w-[26rem]"
     >
       {/* ─── TOP BRUSHED SILVER-PEWTER SCROLL ROD WITH FINIALS ─── */}
       <div
@@ -128,19 +128,19 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
 
       {/* ─── SLOW CURTAIN-WIPE IVORY PARCHMENT BANNER (NO TEXT SQUISHING) ─── */}
       <div
-        className="relative z-10 w-[96%]"
+        className="relative z-10 w-[96%] flex-1"
         style={{
           clipPath: isVisible ? 'inset(0 0 -10% 0)' : 'inset(0 0 100% 0)',
           WebkitClipPath: isVisible ? 'inset(0 0 -10% 0)' : 'inset(0 0 100% 0)',
           opacity: isVisible ? 1 : 0.15,
-          transition: `clip-path 2600ms cubic-bezier(0.25, 0.08, 0.25, 1) ${delayMs + 260}ms, -webkit-clip-path 2600ms cubic-bezier(0.25, 0.08, 0.25, 1) ${delayMs + 260}ms, opacity 800ms ease ${delayMs + 200}ms`,
+          transition: `clip-path 1950ms cubic-bezier(0.25, 0.08, 0.25, 1) ${delayMs + 200}ms, -webkit-clip-path 1950ms cubic-bezier(0.25, 0.08, 0.25, 1) ${delayMs + 200}ms, opacity 700ms ease ${delayMs + 160}ms`,
           filter: isFeatured
             ? 'drop-shadow(0 24px 36px rgba(18, 42, 68, 0.24))'
             : 'drop-shadow(0 18px 28px rgba(28, 50, 76, 0.16))',
         }}
       >
         <div
-          className="relative flex flex-col items-center px-8 pb-16 pt-9 text-center sm:px-10 sm:pb-20 sm:pt-11"
+          className="relative flex h-full min-h-[26rem] flex-col items-center justify-between px-7 pb-18 pt-9 text-center sm:min-h-[27.5rem] sm:px-9 sm:pb-20 sm:pt-11"
           style={{
             clipPath: 'polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%)',
             background: isFeatured
@@ -168,37 +168,40 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
             aria-hidden="true"
           />
 
-          {/* Bespoke crest illustration */}
-          <ScrollCrest id={event.id} isFeatured={isFeatured} />
+          {/* Main centered content block */}
+          <div className="flex flex-col items-center">
+            {/* Bespoke crest illustration */}
+            <ScrollCrest id={event.id} isFeatured={isFeatured} />
 
-          {/* Event title in Alex Brush cursive */}
-          <h3
-            className="mt-3 text-[clamp(2.55rem,9.2vw,3.35rem)] font-normal leading-[1.08] text-[#122c4a]"
-            style={{ fontFamily: 'var(--font-script)' }}
-          >
-            {event.title}
-          </h3>
+            {/* Event title in Alex Brush cursive (single balanced line) */}
+            <h3
+              className="mt-3 whitespace-nowrap text-[clamp(2.2rem,7.8vw,2.9rem)] font-normal leading-[1.12] text-[#122c4a]"
+              style={{ fontFamily: 'var(--font-script)' }}
+            >
+              {event.title}
+            </h3>
 
-          {/* Prominent readable date & time */}
-          <p
-            className="mt-2.5 text-[clamp(0.86rem,3vw,0.98rem)] font-semibold uppercase tracking-[0.18em] text-[#1c3959]"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            {event.date} &middot; {event.time}
-          </p>
+            {/* Prominent readable date & time */}
+            <p
+              className="mt-2.5 text-[clamp(0.84rem,2.9vw,0.96rem)] font-semibold uppercase tracking-[0.18em] text-[#1c3959]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              {event.date} &middot; {event.time}
+            </p>
 
-          {/* Subtle thin divider */}
-          <span
-            className="my-4 h-[1px] w-14 bg-gradient-to-r from-transparent via-[#6f8ba8]/60 to-transparent"
-            aria-hidden="true"
-          />
+            {/* Subtle thin divider */}
+            <span
+              className="my-4 h-[1px] w-14 bg-gradient-to-r from-transparent via-[#6f8ba8]/60 to-transparent"
+              aria-hidden="true"
+            />
 
-          {/* Warm description */}
-          <p className="max-w-[18.5rem] text-[clamp(1.04rem,3.6vw,1.16rem)] italic font-medium leading-[1.58] text-[#1d3a5c]">
-            {event.description}
-          </p>
+            {/* Warm description */}
+            <p className="max-w-[20rem] text-balance text-[clamp(1.18rem,4.2vw,1.3rem)] italic font-semibold leading-[1.54] text-[#102946]">
+              {event.description}
+            </p>
+          </div>
 
-          {/* Underlined Add to Calendar action just like the reference scroll */}
+          {/* Underlined Add to Calendar action aligned cleanly across every scroll */}
           <a
             href={calendarUrl}
             target="_blank"
@@ -217,7 +220,7 @@ function CelebrationScroll({ event, venueAddress, index = 0 }) {
         style={{
           opacity: isVisible ? 1 : 0,
           transform: isVisible ? 'translateY(0)' : 'translateY(-18px)',
-          transition: `opacity 700ms ease ${delayMs + 2200}ms, transform 950ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs + 2150}ms`,
+          transition: `opacity 650ms ease ${delayMs + 1650}ms, transform 850ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs + 1600}ms`,
         }}
         aria-hidden="true"
       >
@@ -292,9 +295,9 @@ export function EventsTimeline() {
           {celebrations.title}
         </h2>
 
-        {/* Interactive Day Filter Switcher */}
+        {/* Interactive Day Filter Switcher — strictly single-line even on narrow phones */}
         <div
-          className="mt-8 inline-flex items-center gap-1 rounded-full bg-white/62 p-1.5 shadow-[0_8px_24px_rgba(24,44,68,0.1)] backdrop-blur-md"
+          className="mt-8 inline-flex max-w-full flex-nowrap items-center gap-1 rounded-full bg-white/62 p-1 shadow-[0_8px_24px_rgba(24,44,68,0.1)] backdrop-blur-md sm:p-1.5"
           role="tablist"
           aria-label="Filter celebrations by day"
         >
@@ -307,7 +310,7 @@ export function EventsTimeline() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`cursor-pointer rounded-full px-5 py-2 text-[0.78rem] font-semibold uppercase tracking-[0.16em] transition-all duration-300 focus:outline-none sm:px-6 sm:text-[0.84rem] ${
+                className={`cursor-pointer whitespace-nowrap rounded-full px-3.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.1em] transition-all duration-300 focus:outline-none sm:px-6 sm:text-[0.84rem] sm:tracking-[0.16em] ${
                   isActive
                     ? 'bg-[#2c4a6b] text-[#faf7f2] shadow-[0_6px_18px_rgba(24,44,68,0.28)]'
                     : 'text-[#1c3959] hover:text-[#0c223c]'
@@ -324,10 +327,10 @@ export function EventsTimeline() {
       {/* Hanging Royal Scrolls */}
       <div
         key={activeTab}
-        className={`relative z-10 mt-14 grid w-full items-start gap-y-14 sm:mt-16 sm:gap-x-10 sm:gap-y-16 ${
+        className={`relative z-10 mt-14 grid w-full items-stretch gap-y-14 sm:mt-16 sm:gap-x-14 sm:gap-y-16 ${
           visibleEvents.length === 1
             ? 'max-w-md grid-cols-1'
-            : 'max-w-4xl grid-cols-1 md:grid-cols-2'
+            : 'max-w-[58rem] grid-cols-1 md:grid-cols-2'
         }`}
       >
         {visibleEvents.map((event, index) => (

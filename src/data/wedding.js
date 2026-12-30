@@ -6,15 +6,21 @@ export const weddingData = {
     heading: 'WE ARE GETTING MARRIED!',
     groom: {
       name: 'AALIND SINGH TOMAR',
-      relation: 'Son of Mr. Shailendra Singh Tomar & Mrs. Seema Tomar',
+      relation: 'Son of Mr.\u00A0Shailendra Singh Tomar & Mrs.\u00A0Seema Tomar',
     },
     bride: {
       name: 'ROSHNI GOUR',
-      relation: 'Daughter of Mr. Nek Narayan Gour & Mrs. Upasna Gour',
+      relation: 'Daughter of Mr.\u00A0Nek Narayan Gour & Mrs.\u00A0Upasna Gour',
     },
     promptText: 'Tap the ribbon to open',
     replayLabel: 'Replay opening',
     scrollPrompt: 'Scratch our date',
+  },
+  cordialInvite: {
+    eyebrow: 'With Love & Blessings',
+    title: 'You Are Cordially Invited',
+    message:
+      'Together with our families, we warmly invite you to share in our joy, shower us with your blessings, and celebrate the beginning of our forever.',
   },
   dateReveal: {
     eyebrow: 'A moment written in the stars',
@@ -58,7 +64,7 @@ export const weddingData = {
         time: '12:00 PM',
         accent: 'warm',
         description:
-          'A vibrant afternoon of turmeric blessings, golden sunshine, music, and joyous laughter.',
+          'A day of sunshine, laughter, playful haldi moments and endless love.',
       },
       {
         id: 'dj-night',
@@ -68,17 +74,17 @@ export const weddingData = {
         time: '8:00 PM',
         accent: 'twilight',
         description:
-          'Dance beneath the stars with electric beats, shimmering lights, and endless celebration.',
+          'A night of music, dancing and celebration as we make our engagement official!',
       },
       {
         id: 'shadi',
         dayKey: 'day2',
-        title: 'Shadi',
+        title: 'Wedding Ceremony',
         date: '2 March 2027',
         time: '11:00 AM',
         accent: 'royal',
         description:
-          'Sacred vows, timeless traditions, and the heartfelt blessings of both our families.',
+          "With our families by our side, we're ready to begin our forever.",
         featured: true,
       },
       {
@@ -89,7 +95,7 @@ export const weddingData = {
         time: '8:00 PM',
         accent: 'silver',
         description:
-          'An unforgettable evening of fine dining, warm toasts, and celebrating our forever.',
+          'An evening of joy, warm wishes and beautiful memories.',
       },
     ],
   },
@@ -112,11 +118,8 @@ export const weddingData = {
       'Share your prayers, love, and wishes for Aalind & Roshni as they begin their forever.',
     submitLabel: 'Send Blessing',
     confirmationMessage:
-      'Your heartfelt blessing has been received for Aalind & Roshni. It will appear on the Blessings Wall once approved.',
-    wallEyebrow: 'Cherished Words',
-    wallTitle: 'Blessings Wall',
-    emptyMessage:
-      'Approved blessings from family and friends will bloom here soon.',
+      'Your heartfelt blessing has been received for Aalind & Roshni.',
+    sendAnotherLabel: 'Send Another',
   },
   footer: {
     heading: 'See You There',
