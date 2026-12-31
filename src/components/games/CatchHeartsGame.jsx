@@ -175,52 +175,64 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
     return () => window.cancelAnimationFrame(rafId);
   }, [status, clearScheduled]);
 
-  // Spawn alternating blush-rose & glowing ivory-gold hearts with lively randomized rhythm & sky jump
+  // Spawn lively multi-heart bursts (2–3 together, up to 12 on screen) with faster randomized pacing
   useEffect(() => {
     if (status !== 'playing') return;
 
     let cancelled = false;
-    let lastPos = { left: 50, top: 34 };
+    let lastPositions = [];
+
+    const pickSpreadSpot = (taken) => {
+      let left = 10 + Math.random() * 80;
+      let top = 8 + Math.random() * 54;
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const tooClose = taken.some((p) => Math.hypot(left - p.left, top - p.top) < 17);
+        if (!tooClose) break;
+        left = 10 + Math.random() * 80;
+        top = 8 + Math.random() * 54;
+      }
+      return { left, top };
+    };
 
     const scheduleNext = () => {
       if (cancelled) return;
-      // Unpredictable playful cadence (340ms–520ms) instead of a fixed beat
-      const nextDelay = 340 + Math.random() * 180;
+      // Fast exciting wave rhythm (280ms–430ms)
+      const nextDelay = 280 + Math.random() * 150;
       const tid = window.setTimeout(() => {
         if (cancelled) return;
-        const id = ++idRef.current;
-        const isGold = id % 2 === 0;
+        // Spawn 2–3 hearts simultaneously per wave
+        const burstCount = Math.random() < 0.45 ? 3 : 2;
+        const batch = [];
+        const taken = [...lastPositions.slice(-4)];
 
-        // Pick a fresh spot across the whole sky clearly separated from the previous heart
-        let left = 10 + Math.random() * 80;
-        let top = 8 + Math.random() * 54;
-        for (let attempt = 0; attempt < 4; attempt++) {
-          const dist = Math.hypot(left - lastPos.left, top - lastPos.top);
-          if (dist >= 24) break;
-          left = 10 + Math.random() * 80;
-          top = 8 + Math.random() * 54;
+        for (let i = 0; i < burstCount; i++) {
+          const id = ++idRef.current;
+          const isGold = id % 2 === 0;
+          const pos = pickSpreadSpot(taken);
+          taken.push(pos);
+          batch.push({
+            id,
+            left: pos.left,
+            top: pos.top,
+            size: isGold ? 30 + Math.random() * 12 : 29 + Math.random() * 14,
+            tilt: Math.round((Math.random() - 0.5) * 26),
+            floatDelay: `${(Math.random() * 1.1).toFixed(2)}s`,
+            floatDuration: `${(1.4 + Math.random() * 0.9).toFixed(2)}s`,
+            variant: isGold ? 'gold' : 'navy',
+            caught: false,
+            lifetime: 780 + Math.random() * 240,
+          });
         }
-        lastPos = { left, top };
 
-        const newHeart = {
-          id,
-          left,
-          top,
-          size: isGold ? 30 + Math.random() * 12 : 29 + Math.random() * 14,
-          tilt: Math.round((Math.random() - 0.5) * 24),
-          floatDelay: `${(Math.random() * 1.4).toFixed(2)}s`,
-          floatDuration: `${(1.8 + Math.random() * 1).toFixed(2)}s`,
-          variant: isGold ? 'gold' : 'navy',
-          caught: false,
-        };
-        setHearts((prev) => [...prev.slice(-5), newHeart]);
+        lastPositions = taken.slice(-6);
+        setHearts((prev) => [...prev, ...batch].slice(-12));
 
-        // Snappier yet fair random lifetime (980ms–1240ms; avg ~1110ms)
-        const lifetime = 980 + Math.random() * 260;
-        const removeTid = window.setTimeout(() => {
-          setHearts((prev) => prev.filter((h) => h.id !== id));
-        }, lifetime);
-        timeoutsRef.current.push(removeTid);
+        batch.forEach((h) => {
+          const removeTid = window.setTimeout(() => {
+            setHearts((prev) => prev.filter((item) => item.id !== h.id));
+          }, h.lifetime);
+          timeoutsRef.current.push(removeTid);
+        });
 
         scheduleNext();
       }, nextDelay);
