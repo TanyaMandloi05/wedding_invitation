@@ -175,7 +175,7 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
     return () => window.cancelAnimationFrame(rafId);
   }, [status, clearScheduled]);
 
-  // Spawn lively multi-heart bursts (2–3 together, up to 12 on screen) with faster randomized pacing
+  // Spawn big exciting waves of 5–7 hearts at once with fast wipe-out pacing
   useEffect(() => {
     if (status !== 'playing') return;
 
@@ -183,27 +183,27 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
     let lastPositions = [];
 
     const pickSpreadSpot = (taken) => {
-      let left = 10 + Math.random() * 80;
-      let top = 8 + Math.random() * 54;
-      for (let attempt = 0; attempt < 6; attempt++) {
-        const tooClose = taken.some((p) => Math.hypot(left - p.left, top - p.top) < 17);
+      let left = 8 + Math.random() * 84;
+      let top = 7 + Math.random() * 55;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const tooClose = taken.some((p) => Math.hypot(left - p.left, top - p.top) < 12);
         if (!tooClose) break;
-        left = 10 + Math.random() * 80;
-        top = 8 + Math.random() * 54;
+        left = 8 + Math.random() * 84;
+        top = 7 + Math.random() * 55;
       }
       return { left, top };
     };
 
     const scheduleNext = () => {
       if (cancelled) return;
-      // Fast exciting wave rhythm (280ms–430ms)
-      const nextDelay = 280 + Math.random() * 150;
+      // Fast continuous wave rhythm (420ms–560ms)
+      const nextDelay = 420 + Math.random() * 140;
       const tid = window.setTimeout(() => {
         if (cancelled) return;
-        // Spawn 2–3 hearts simultaneously per wave
-        const burstCount = Math.random() < 0.45 ? 3 : 2;
+        // Spawn 5–7 hearts simultaneously per wave
+        const burstCount = 5 + Math.floor(Math.random() * 3);
         const batch = [];
-        const taken = [...lastPositions.slice(-4)];
+        const taken = [...lastPositions.slice(-5)];
 
         for (let i = 0; i < burstCount; i++) {
           const id = ++idRef.current;
@@ -214,18 +214,19 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
             id,
             left: pos.left,
             top: pos.top,
-            size: isGold ? 30 + Math.random() * 12 : 29 + Math.random() * 14,
-            tilt: Math.round((Math.random() - 0.5) * 26),
-            floatDelay: `${(Math.random() * 1.1).toFixed(2)}s`,
-            floatDuration: `${(1.4 + Math.random() * 0.9).toFixed(2)}s`,
+            size: isGold ? 28 + Math.random() * 12 : 27 + Math.random() * 14,
+            tilt: Math.round((Math.random() - 0.5) * 28),
+            floatDelay: `${(Math.random() * 0.8).toFixed(2)}s`,
+            floatDuration: `${(1.1 + Math.random() * 0.7).toFixed(2)}s`,
             variant: isGold ? 'gold' : 'navy',
             caught: false,
-            lifetime: 780 + Math.random() * 240,
+            // Fast wipe-out (560ms–760ms) so tapping takes quick reflexes!
+            lifetime: 560 + Math.random() * 200,
           });
         }
 
-        lastPositions = taken.slice(-6);
-        setHearts((prev) => [...prev, ...batch].slice(-12));
+        lastPositions = taken.slice(-7);
+        setHearts((prev) => [...prev, ...batch].slice(-18));
 
         batch.forEach((h) => {
           const removeTid = window.setTimeout(() => {
