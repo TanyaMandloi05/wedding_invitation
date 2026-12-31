@@ -175,30 +175,63 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
     return () => window.cancelAnimationFrame(rafId);
   }, [status, clearScheduled]);
 
-  // Spawn alternating glossy navy-blue & glowing ivory-gold hearts in the sky
+  // Spawn alternating blush-rose & glowing ivory-gold hearts with lively randomized rhythm & sky jump
   useEffect(() => {
     if (status !== 'playing') return;
 
-    const spawner = window.setInterval(() => {
-      const id = ++idRef.current;
-      const isGold = id % 2 === 0;
-      const newHeart = {
-        id,
-        left: 13 + Math.random() * 74,
-        top: 10 + Math.random() * 52,
-        size: isGold ? 34 + Math.random() * 10 : 32 + Math.random() * 12,
-        variant: isGold ? 'gold' : 'navy',
-        caught: false,
-      };
-      setHearts((prev) => [...prev.slice(-5), newHeart]);
+    let cancelled = false;
+    let lastPos = { left: 50, top: 34 };
 
-      const removeTid = window.setTimeout(() => {
-        setHearts((prev) => prev.filter((h) => h.id !== id));
-      }, 1480);
-      timeoutsRef.current.push(removeTid);
-    }, 500);
+    const scheduleNext = () => {
+      if (cancelled) return;
+      // Unpredictable playful cadence (340ms–520ms) instead of a fixed beat
+      const nextDelay = 340 + Math.random() * 180;
+      const tid = window.setTimeout(() => {
+        if (cancelled) return;
+        const id = ++idRef.current;
+        const isGold = id % 2 === 0;
 
-    return () => window.clearInterval(spawner);
+        // Pick a fresh spot across the whole sky clearly separated from the previous heart
+        let left = 10 + Math.random() * 80;
+        let top = 8 + Math.random() * 54;
+        for (let attempt = 0; attempt < 4; attempt++) {
+          const dist = Math.hypot(left - lastPos.left, top - lastPos.top);
+          if (dist >= 24) break;
+          left = 10 + Math.random() * 80;
+          top = 8 + Math.random() * 54;
+        }
+        lastPos = { left, top };
+
+        const newHeart = {
+          id,
+          left,
+          top,
+          size: isGold ? 30 + Math.random() * 12 : 29 + Math.random() * 14,
+          tilt: Math.round((Math.random() - 0.5) * 24),
+          floatDelay: `${(Math.random() * 1.4).toFixed(2)}s`,
+          floatDuration: `${(1.8 + Math.random() * 1).toFixed(2)}s`,
+          variant: isGold ? 'gold' : 'navy',
+          caught: false,
+        };
+        setHearts((prev) => [...prev.slice(-5), newHeart]);
+
+        // Snappier yet fair random lifetime (980ms–1240ms; avg ~1110ms)
+        const lifetime = 980 + Math.random() * 260;
+        const removeTid = window.setTimeout(() => {
+          setHearts((prev) => prev.filter((h) => h.id !== id));
+        }, lifetime);
+        timeoutsRef.current.push(removeTid);
+
+        scheduleNext();
+      }, nextDelay);
+      timeoutsRef.current.push(tid);
+    };
+
+    scheduleNext();
+
+    return () => {
+      cancelled = true;
+    };
   }, [status]);
 
   const catchHeart = useCallback(
@@ -358,6 +391,9 @@ export function CatchHeartsGame({ totalHearts = 0, onCatchHeart, containerRef })
                   style={{
                     left: `${h.left}%`,
                     top: `${h.top}%`,
+                    animationDelay: h.floatDelay,
+                    animationDuration: h.floatDuration,
+                    rotate: `${h.tilt}deg`,
                   }}
                 >
                   <svg
